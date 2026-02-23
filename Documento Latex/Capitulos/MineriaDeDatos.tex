@@ -1,0 +1,111 @@
+%-----------------------------------------------------------------------------
+%	Marco Teórico: Minería de Datos
+%-----------------------------------------------------------------------------
+
+%	Sección dos: Minería de Datos
+\section{Minería de Datos}
+\lhead[\thepage]{\thesection. Minería de Datos}
+\subsection{Definición}
+La minería de datos es la práctica de buscar automáticamente grandes almacenes de datos para descubrir patrones y tendencias que van más allá del simple análisis.\cite{OracleDataMining}\\
+
+La minería de datos, también referenciada como Descubrimiento del Conocimiento en Bases de Datos (Knowledge Discovery in Databases o KDD), ha sido definida como el proceso de extracción no trivial de información implícita, previamente desconocida y potencialmente útil. La minera de datos incluye áreas del conocimiento tales como la estadística, inteligencia artificial y bases de datos. Se estima que del análisis de esos datos puedan surgir ventajas competitivas o novedosas soluciones a antiguos problemas.\cite{DataMiningUBA}\\
+
+Durante la ultima década, los avances en el poder y velocidad de procesamiento, nos han permitido pasar de practicas manuales, tediosas y que consumen mucho tiempo a un análisis de datos rápido, fácil y automatizado. Cuanto más complejos sean los conjuntos de datos recolectados, más potencial habrá para describir ideas relevantes. Vendedores, la banca, la industria, los proveedores de telecomunicaciones y los aseguradores, entre otros, están utilizando la minería de datos para descubrir las relaciones entre todo, desde precios, promociones y de la demografía hasta como la economía, los riegos, la competencia y las redes sociales están afectando sus modelos de negocios, ingresos, operaciones y relaciones con los clientes.\cite{SASDataMining}
+
+Las propiedades claves de la minería de datos son:
+\begin{itemize}
+\item Descubrimiento automatizado de patrones.
+\item Predicción de resultados probables.
+\item Creación de información accionable. 
+\item Enfocado en amplios conjuntos de datos y bases de datos.
+\end{itemize}
+
+La minería de datos es utilizada en incontable cantidad de áreas, pero entre algunas de sus aplicaciones tenemos:
+\begin{itemize}
+\item Banca y finanzas: Obtención de perfiles de clientes para oferta de productos, asignación de créditos o detectando transacciones fraudulentas.
+\item Inteligencia de Negocios: Determinando gustos y preferencias de usuarios y clientes para venta y marketing personalizado, predicción de ventas, toma de decisiones en base a patrones de consumo en bienes y servicios.
+\item Medicina: Búsqueda de relaciones entre enfermedades y condiciones, análisis de historiales médicos, recomendación de tratamientos. 
+\item Educación: Predicción de rendimiento estudiantil y efectividad de programas educativos. Construcción de perfiles de estudiantes y de planes de estudio personalizado.
+\item Entretenimiento: Sistemas de recomendación de películas, música y videojuegos en base a gustos.
+\item Redes sociales: Análisis de las interacciones de usuarios, determinación de tendencias.
+\item Planificación de proyectos: medición y estimación de tiempos, costos y duración.
+\item Asistencia personalizada: fuentes de información y noticias en base a gustos e intereses, asistentes de voz.
+\end{itemize}
+
+\subsection{Proceso de Extracción de Conocimiento de en Bases de Datos K.D.D.)}
+El proceso de extracción de conocimiento en base de datos (KDD por sus siglas en ingles) es la obtención de conocimiento e información potencialmente útil\cite{kddChile} dentro de un conjunto de datos. Su carácter es en muchos casos iterativo, debido a que el conocimiento generado puede servir para alimentar otro proceso KDD. En general el proceso de extracción de conocimiento se pueden ver como una serie de pasos ordenados en etapas como en la figura \ref{fig:kdd}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{Figuras/kdd.jpg}
+\caption{\label{fig:kdd}Proceso de extracción de Conocimiento}
+\vspace*{-10pt}
+\end{figure}
+
+En detalle los pasos del proceso de extracción de conocimiento son los siguientes:
+
+\begin{enumerate}
+\item Definición del problema: En este paso, se define(n) la(s) pregunta(s) que se desea(n) responder, es decir, se formula los objetivos y requerimientos del proceso, con que herramientas se cuenta y que datos se posee que pueden resultar útiles para el proceso. También se requiere el conocer el estado actual del problema para proveer un contexto a la información y para adquirir conocimiento del dominio.
+\item Selección de los datos: Se determinan las fuentes de datos y el tipo de información a utilizar.cite{kddChile} Es la etapa donde se unifica los datos a utilizar.
+\item Pre-procesamiento: Al obtenerse los datos de diferentes fuentes y ser unificados, es necesario realizar una limpieza de los  mismos, homogeneizando formatos de datos, quitando valores defectuosos y establecer valores por defecto cuando sea requerido utilizando técnicas estadísticas y uniendo aquellos datos cuyo significado semántico sea el mismo (como por ejemplo cédula de identidad con numero de identificación). Se trata de determinar cual de las variables obtenidas de las fuentes de datos son necesarias o útiles al momento de realizar el análisis. Esta paso tiende a ser el que mas tiempo lleva pues se busca que el conjunto de datos a ser minado este en las mejores condiciones para ser procesado y con ello obtener mejores resultados.\cite{OracleDataMining}\cite{kddChile}
+\item Transformación: Durante este paso se busca generar la aplicación de operaciones de agregación o normalización de datos, creación de nuevas variables a partir de otras existentes o consolidando de manera necesaria la información para producir una vista minable, que no es mas que una estructura de datos para el consumo de la generación de modelos. \cite{kddChile}
+\item Minería de datos: durante esta fase, se selecciona y aplican diferentes técnicas, algoritmos y ajustes de parámetros de tal manera que se consiga el modelo que tenga el mejor desempeño en termino de las necesidades y requerimientos deseados para la obtención de patrones, que puedan explicar las relaciones existentes entre los datos.\cite{kddChile}\cite{OracleDataMining}
+\item Interpretación y evaluación: se identifican los patrones obtenidos y se determina si se pueden interpretar, si proveen información útil o si son interesantes basándose en métricas como su precisión.\cite{kddChile}
+\item Despliegue: Una vez validado el modelo, puede integrarse a procesos para la toma de decisiones, ser utilizado en otras aplicaciones o ser aplicado a otros conjuntos de datos.\cite{OracleDataMining}
+\end{enumerate}
+
+Durante cualquiera de las pasos mencionados anteriormente se puede retomar alguno previo que ayude a mejorar el proceso en el paso siguiente.
+
+\subsection{Modelos resultantes de un proceso K.D.D.}
+
+Como pudimos ver, parte importante del proceso de extracción de conocimiento de bases e datos, es la obtención de patrones haciendo uso de modelos que expliquen la relación entre los datos que poseen y las variables que intervienen en el mismo. Dadas las características del problema, del conjunto de datos (variables numéricas, nominales o binarios) y del objetivo de la minería de datos podemos aplicar una serie de técnicas y algoritmos que se clasifican en tareas predictivas, que generan modelos predictivos o podemos aplicar tareas descriptivas que generan modelos descriptivos.
+
+\subsubsection{Modelos Predictivos}
+
+Los modelos predictivos buscan predecir el valor de un atributo en particular (variable dependiente u objetivo) a partir los valores de otros atributos (variable independientes o predictivas). Las técnicas que generan modelos predictivos son:
+
+\begin{description}
+\item Clasificación: Esta técnica tiene como objetivo predecir una o mas variables basada en otros atributos del conjunto de datos.\cite{microsoftAlgoritmosMD} Cada registro del conjunto de datos contiene los valores de un conjunto de atributos, uno de los cuales es una clase (cada instancia pertenece a una clase), la clasificación encuentra un modelo para el atributo clase en como una función de los valores de los otros atributos. Los algoritmos mas utilizados para clasificar son:
+  \begin{itemize}
+  	\item Arboles de de decisión como C4.5 o ID3.
+    \item Clasificadores Bayesianos como el Clasificador Bayesiano Ingenuo o aquellos basados en Redes Bayesianas.
+    \item Clasificadores basada en reglas como clasificadores de reglas "si-entonces", aquellos extraídos por arboles de decisiones o por inducción de reglas usando un algoritmo de cobertura secuencial.
+    \item Redes neuronales como redes neuronales con retropropagación.
+    \item Maquinas de Soporte Vectorial 
+  \end{itemize}
+\item Regresión: La regresión es una técnica matemática y estadística que relaciona la variable dependiente con k variables explicitas o cualquier transformación de estas que generen un hiperplano que minimiza la distancia de todos los elementos del conjunto. Esta técnica es especialmente efectiva cuando se tiene un conjunto de datos mayoritariamente numérico. El clásico utilizado es la regresión lineal.
+\end{description}
+\subsubsection{Modelos Descriptivos}
+
+Los modelos descriptivos son aquellos que consiguen patrones (correlaciones, grupos, anomalías asociaciones) que sumarizan, explican o describen los datos.
+\begin{description}
+\item Agrupación (Clustering): Se busca que a partir de un conjunto de elementos, estos se agrupen en clases bajo una determinada característica. Se le llama también clustering debido a que los elementos tienden a ser similares dentro de su partición. Los algoritmos mas conocidos para obtener modelos asociativos son:
+\begin{itemize}
+\item K-medias.
+\item K-mediodes.
+\item Método del mallado.
+\end{itemize}
+\item Análisis de Asociación: Esta técnica busca establecer asociaciones entre elementos utilizando para ello el análisis de variables cuantitativas como la frecuencia, la varianza, indices de correlación, entre otras. Ejemplos de algoritmos de análisis de asociación son el algoritmo Apriori. 
+\item Detección de Anomalías: Este busca encontrar elementos cuyas características hacen que sea notoriamente distinto al resto dentro de un conjunto, es decir, que no tienen el mismo comportamiento que el resto. Los valores pueden estar representando errores de medición sin embargo pueden explicarse dado el contexto que rodea al fenómeno. Es así como esta técnica es especialmente eficaz cuando se trata de establecer hechos que requieren ser revisados minuciosamente como alertas ante una situación en particular.\cite{han2006data} Entre las maneras de detectar anomalías se destacan las técnicas:
+\begin{itemize}
+\item Basadas en distribuciones estadísticas.
+\item Basadas en la distancia.
+\item Basadas en la densidad local.
+\item Basadas en la desviación del conjunto.
+\end{itemize}
+\end{description}
+\subsection{Extensiones existentes a la Minería de Datos}
+La minería de datos se ha diversificado de forma que ha especializado soluciones y cubrir campos cuyas dificultades requieren técnicas mejoradas para poder resolver los problemas que se presentan.
+\subsubsection{Minería de Texto}
+La minería de texto es el proceso de análisis de las colecciones de materiales de texto con el fin de captar los conceptos y temas clave y descubrir relaciones y tendencias ocultas sin necesidad de que conoce las palabras precisas o términos que los autores han utilizado para expresar esos conceptos. A pesar de que son bastante diferentes, minería de texto a veces se confunde con la recuperación de información. Mientras que la recuperación precisa y almacenamiento de información es un reto enorme, la extracción y gestión de contenidos de calidad, terminología, y las relaciones contenidas dentro de la información son procesos cruciales y críticos.\\
+
+El principal problema con el manejo de todos estos datos texto no estructurado es que no hay reglas estándar para la escritura de texto para que un ordenador puede entender. El lenguaje, y por lo tanto el significado, varía para cada documento y cada fragmento de texto. La única manera de recuperar con precisión y organizar dichos datos no estructurados es analizar el lenguaje y así descubrir su significado. Existen varios enfoques automatizados diferentes a la extracción de los conceptos de información no estructurada. Estos enfoques se pueden dividir en dos tipos, lingüísticos y no lingüísticos.\cite{IBMTextMining}
+
+\subsubsection{Minería Web}
+La minería web es la aplicación de técnicas de minería de datos para obtener patrones de la Web. Dependiendo del tipo de web data a procesar, minería web se divide en tres grandes categorías: contenido, estructura y uso. El análisis de estos datos permite a las instituciones significativas mejoras en la estructura y contenido de los sitios web corporativos, así como la aplicación de complejos sistemas informáticos destinados a personalizar la experiencia del usuario en el sitio que visita.\cite{revistaIS}
+
+La minería web basada en el contenido trata de descubrir la información existente de textos o el contenido multimedia que se encuentren la web, siendo principalmente usado para la recuperación de información l. La minería web enfocada en la estructura busca analizar el nodo y estructura de conexión de un sitio web, con el se puede extraer patrones usando los hipervinculos o bien se puede crear un árbol para analizar las etiquetas de los HTML o XML. Finalmente la minería web del uso trata de la extracción de los registros del servidor, es decir, el historial y comportamiento de los usuarios. 
+
+
+
+

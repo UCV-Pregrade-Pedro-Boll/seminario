@@ -1,0 +1,202 @@
+%-----------------------------------------------------------------------------
+%	Marco Teórico: Lenguajes de Programación
+%-----------------------------------------------------------------------------
+
+%	Sección tres: Lenguajes de Programación
+\section{Lenguajes de Programación}
+\lhead[\thepage]{\thesection. Lenguajes de Programación}
+Los lenguajes de programación son lenguajes formales creados para realizar procesos que pueden ser llevados a cabo por maquinas. Con ellos podemos crear programas que controlan el comportamiento físico o lógico de la maquinas, expresados a maneras de algoritmos. Los lenguajes de programación están formados por un conjunto de símbolos y reglas sintácticas y semánticas que dan forma a su estructura y al significado de los elementos y expresiones que se produzcan a partir de estas.\\ 
+
+Existen estrategias que permiten ejecutar en una computadora un programa realizado en un lenguaje de programación. Los procesadores del lenguaje son los programas que permiten el tratamiento de la información en forma de los símbolos que se encuentren en el código fuente.\\
+
+Generalmente un lenguaje de programación responde a uno o mas paradigmas, es decir, un enfoque particular o filosofía para el diseño de soluciones. Los paradigmas difieren unos de otros, en los conceptos y a la forma de abstraer los elementos involucrados en el problema, así como en los pasos que integran la solución de las mismas. Los paradigmas de programación mas comunes son:
+
+\begin{itemize}
+\item Programación imperativa: es el paradigma de programación mas antiguo y utilizado. Se basa en el dar instrucciones ordenadas a la maquina en forma de un algoritmo. Ejemplos de lenguajes que usan este paradigma son C, Pascal, BASIC.
+\item programación declarativa: Se basa en describir el problema declarando propiedades y reglas que deben cumplirse, en vez de instrucciones a ejecutarse. Varios paradigmas se basan en este para sus bases operacionales.
+\item Programación orientada a objetos: Basado en el paradigma imperativo, agrega elementos denominados objetos que incluyen variables y objetos que representen una porción de la realidad que se desea modelar. Los lenguajes orientados a objetos mas conocidos son Java, C\#, Simula, Objective-C entre otros.
+\item Programación funcional: Esta basada en la definición de predicados y es de corte matemático bajo el concepto de función. Los lenguajes mas representativos que usan este paradigma son Haskell y Lisp.
+\item Programación lógica: Este paradigma se basa en la definición de relaciones lógicas. El lenguaje por excelencia de esta categoría es Prolog.
+\item Programación multiparadigma: estos lenguajes permiten el uso de mas de un tipo de paradigma de manera nativa. Python, Javascript, PHP, Visual Basic, son lenguajes que poseen este paradigma.
+\item Lenguajes específicos de dominio: Aquellos lenguajes que son diseñados con el fin de poder resolver un problema en especifico, como por ejemplo: SQL, R o Mathematica.
+\end{itemize}
+
+\subsection{Tipos de Lenguajes de Programación}
+Existen dos tipos de implemetación de lenguajes de programación, los lenguajes que usan la compilación (lenguajes compilados) y los aquellos que usan un interprete (lenguajes interpretados).\\
+
+La compilación es el proceso por el cual un lenguaje de programación es traducido a otro lenguaje, de bajo nivel (normalmente en código objeto) y luego es enlazado con aquellos rutinas externas y siendo traducido a lenguaje de maquina y generando un ejecutable.\\
+
+La interpretación es el proceso por el cual un lenguaje de programación va otorgando significado a las instrucciones de un lenguaje formal. El interprete elimina la necesidad de realizar una compilación después de cada modificación del programa cuando se quiere agregar funciones o corregir errores. Sin embargo un programa compilado con al no tener que hacer una interpretación continua del código, se ejecutará mas rápidamente. 
+
+\subsection{Python}
+Python es un lenguaje de programación de alto nivel, multiplaforma,  débilmente tipado de propósito general, multiparadigma e interpretado\cite{whatspython}, creado por Guido Van Rossum en el año a finales de los años 80, siendo en el año 1991 cuando es oficialmente lanzado. Su filosofía se basa en el poder crear código que sea muy legible, con una sintaxis simple, utilizando indentaciones para delimitar bloques de código, mas corto y potente que en otros lenguajes de programación.\cite{Guido}\\
+
+Se dice que Python es un lenguaje que viene con "pilas puestas"\cite{pep206}, es decir, que de por si, posee un conjunto de funciones amplio para afrontar cualquier tipo de situación dentro de las librería estándar del lenguaje. También es fácilmente extensible pudiéndose agregar nuevos elementos al lenguaje de una manera sencilla. Otra característica de Python es su modularidad, que inclusive posee algunos de ellos escritos en C o C++.\\ 
+
+Los paradigmas de programación que soporta Python son la programación imperativa, programación orientada a objetos y aspectos de la programación funcional. Este lenguaje destaca en su facilidad para aprender y alta portabilidad y es usado en un una gran cantidad de aplicaciones, que van desde el área web, pasando por la ciencia de datos, la inteligencia artificial y la programación de dispositivos.  
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.65\textwidth]{Figuras/python-logo.png}
+\caption{\label{fig:python-logo}Logo de Python}
+\vspace*{-10pt}
+\end{figure}
+
+\subsubsection{Principales frameworks y librerías}
+Aparte de la extensa librería que posee Python, la comunidad ha elaborado sobre este lenguaje un completo ecosistema de frameworks y librerías para diversos usos. Para el desarrollo web se cuenta con:
+\begin{itemize}
+\item Django: Es un framework web de alto nivel para Python que fomenta un desarrollo rápido y un diseño limpio y pragmático.\cite{django} Es de código abierto y gratuito bajo la licencia BSD.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.2\textwidth]{Figuras/django.png}
+\caption{\label{fig:Django}Logo de Django}
+\vspace*{-10pt}
+\end{figure}
+
+\item Flask: Es un microframework, basado en Werkzeug y Jinja2.\cite{Flask} Es distribuido bajo licencia BSD.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.2\textwidth]{Figuras/flask.png}
+\caption{\label{fig:Flask}Logo de Flask}
+\vspace*{-10pt}
+\end{figure}
+
+\item Pyramid: Es un framework que se basa en ofrecer solo las herramientas necesarias para realizar un desarrollo web simple pero lo suficiente para permitir escalar las soluciones.\cite{pyramid}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/pyramid.png}
+\caption{\label{fig:Pyramid}Logo de Pyramid}
+\vspace*{-10pt}
+\end{figure}
+\end{itemize}
+
+Por otro lado Python cuenta con un buen numero de librerías especializadas para el ámbito científico y análisis estadístico que lo convierte en uno de los lenguajes preferidos a la hora de afrontar la solución de problemas de Big Data. Los mas utilizados son:
+
+\begin{itemize}
+\item Pandas: pandas es una librería de código abierto distribuida bajo licencia BSD, que provee estructuras de datos de alto rendimiento, fáciles de usar y herramienta de análisis.\cite{pandas}
+\item Scikit-Learn: Esta librería provee herramientas simples y eficientes para la minería de datos, el análisis de datos y el aprendizaje automatizado. Es código abierto y se distribuye bajo licencia BSD.\cite{scikitlearn}
+\item Numpy: es una librería que provee algunas estructuras de datos especializadas e integración con funciones de álgebra lineal, transformadas de Fourier y generadores de números aleatorios.\cite{numpy}
+\newpage
+\item Jupyter Notebook: es un conjunto de librerías que permiten realizar documentos que pueden contener código en lenguajes de programación (optimizado para uso con Python) y elemento de texto y gráficos, utilizado para generar reportes y documentar análisis.\cite{jupyter}
+\item Scipy: Es un ecosistema de librerías de código abierto para matemáticas, ciencias e ingeniería. Incluye dentro de ellas a Numpy y a pandas, entre otras.\cite{scipy}
+\end{itemize}
+
+Por ultimo, ha habido un auge en librerías para la programación de dispositivos, micro controladores y micro procesadores. Entre las mas destacadas están:
+\begin{itemize}
+\item RPi.GPIO: Este paquete provee clases para poder controlar los pines GPIO de un Raspberry Pi o dispositivos basados en el.\cite{rpigpio}
+\item GPIO Zero: Esta librería permite controlar sensores y actuadores que se encuentre conectados a pines de de entrada/salida digitales de micro controladores y microprocesadores.\cite{gpiozero}
+\end{itemize}
+
+\subsection{R}
+R es un lenguaje y entorno de computación y gráficos estadísticos. R ofrece una amplia variedad de técnicas gráficas y estadísticas como el modelado lineal y no lineal, pruebas de estadística clásica, análisis de series de tiempo, clasificación, agrupamiento, entre otras.\cite{whatisr} Uno de los puntos fuertes de R es la facilidad con la que gráficos bien diseñados con calidad de publicación pueden ser producidos, incluyendo símbolos y fórmulas matemáticas cuando sea necesario.\\
+
+R viene con un conjunto integrado de servicios de software para manipulación de datos, cálculo y representación gráfica. Incluye:
+
+\begin{itemize}
+\item Un manejo eficaz de datos y facilidad de almacenamiento.
+\item Un conjunto de operadores para cálculos en arreglos y en particular, matrices.
+\item Una gran, coherente e integrada colección de herramientas intermedias para análisis de datos.
+\item Facilidad para la graficación para el análisis de datos y para mostrar en pantallas o en impresiones.
+\item Un bien desarrollado, simple y efectivo lenguaje de programación que incluye condicionales, ciclos, funciones recursivas definidas por el usuario y facilidades para la entrada y salida. 
+\end{itemize}
+
+R está disponible como software libre bajo los términos de la Free Software Foundation's Licencia Pública General de GNU en forma de código fuente. Se compila y se ejecuta en una amplia variedad de plataformas UNIX y sistemas similares (incluyendo FreeBSD y Linux), Windows y MacOS.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.2\textwidth]{Figuras/Rlogo.png}
+\caption{\label{fig:Rlogo}Logo de R}
+\vspace*{-10pt}
+\end{figure}
+
+\subsubsection{Principales frameworks y librerías}
+R posee una comunidad de desarrolladores fiel que ha expandido a través de la creación de paquetes las funcionalidades del lenguaje de programación. Los paquetes mas utilizados\cite{kdnuggetsR} son los siguientes:
+
+\begin{itemize}
+\item e1071: Provee funciones para el análisis de clases, trasformada rápida de Fourier, agrupamiento difuso, maquinas de soporte vectorial, computo de caminos mas cortos, clasificadores Bayesianos, entre otros.
+\item rpart: Contiene funcionalidades para particionamiento recursivo y para arboles de regresión.
+\item ROCR: Este paquete es utilizado para generar curvas ROC
+\item randomForest: Este paquete genera Bosques aleatorios para clasificación y regresión.
+\item tree: Este paquete esta diseñado para brindar funciones para hacer tareas de clasificación y arboles de regresión.
+\item arules: Es el paquete mas utilizado para la generación de reglas de asociación o conseguir conjuntos de elementos frecuentes.
+\item Shiny: Este paquete permite crear interfaces web interactivas con código en R
+\end{itemize}
+
+\subsection{Java}
+Java es un lenguaje de programación y una plataforma informática comercializada por primera vez en el año 1995 por Sun Microsystems.\cite{JavaOracle}. Java es un lenguaje de propósito general cuyo paradigma es orientado a objetos y fuertemente tipado. Su sintaxis es similar a la de C y C++. Utiliza un maquina virtual llamada Java Virtual Machine (JVM) que para poder correr sus archivos ejecutables, cuyo código se llama Java bytecode y es lo que le brinda portabilidad a los desarrollos realizados bajo este lenguaje de programación.\\
+
+En Java el problema fugas de memoria se evita en gran medida gracias a la recolección de basura (o automatic garbage collector). El programador determina cuándo se crean los objetos y el entorno en tiempo de ejecución de Java (Java runtime) es el responsable de gestionar el ciclo de vida de los objetos. El programa, u otros objetos pueden tener localizado un objeto mediante una referencia a éste. Cuando no quedan referencias a un objeto, el recolector de basura de Java borra el objeto, liberando así la memoria que ocupaba previniendo posibles fugas. En definitiva, el recolector de basura de Java permite una fácil creación y eliminación de objetos y mayor seguridad.\\
+
+El diseño de Java, su robustez, el respaldo de la industria y su fácil portabilidad han hecho de Java uno de los lenguajes con un mayor crecimiento y amplitud de uso en distintos ámbitos:
+
+\begin{itemize}
+\item En dispositivos móviles: Bajo la especificación J2ME, el cual provee de un entorno de ejecución de java reducido y optimizado, especialmente desarrollado para el mercado de dispositivos móviles y sistemas embebidos.
+\item Navegación web: Java tiene el potencial desarrollar pequeñas aplicaciones o Applets que pueden ser aplicados a paginas web para que sean ejecutados por una JVM instalada como plug-in. Por el lado de servicios web, Java usa Servlets y JSP para poder crear aplicaciones dinámicas.
+\item Aplicaciones de Escritorio: El entorno de ejecución de Java (JRE) es un componente habitual en muchos del software común, por lo que es simplifica el desarrollo para múltiples plataformas.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.2\textwidth]{Figuras/java.png}
+\caption{\label{fig:Java}Logo de Java}
+\vspace*{-10pt}
+\end{figure}
+
+\subsubsection{Principales frameworks y librerías}
+Java a tenido una larga trayectoria en el área web, gracias a sus robustos frameworks. Algunos de los mas importantes son:
+\begin{itemize}
+\item Spring: Es un framework basado en el patrón MVC para la creación de aplicaciones bajo un esquema de reutilización, portabilidad y un API robusto.\cite{spring} Es de código abierto y esta enfocado su uso bajo J2EE.
+\item Grails: Es un potente framework web que tiene como objetivo multiplicar la productividad de los desarrolladores gracias a una convención sobre configuración, valores predeterminados razonables y APIs optimistas. Se integra perfectamente con la JVM, lo que le permite ser productivo, mientras que proporciona características de gran alcance, incluyendo ORM integrado, lenguajes específicos de dominio, tiempo de ejecución y meta-programación en tiempo de compilación y programación asíncrona.\cite{grails}
+\item JavaServer Faces: Tambien llamado JSF, es el framework web desarrollado por Sun Microsystems junto con Java para el desarrollo de aplicaciones web. Posee un conjunto de APIs para representar los componentes de interfaz de usuario y administrar su estado, gestionar eventos y validación de entrada, definir la navegación de páginas y apoyar la internacionalización y la accesibilidad. También tiene una biblioteca de etiquetas personalizadas de JavaServer Pages (JSP) para expresar una interfaz de JavaServer Faces dentro de una página JSP.\cite{JSF}
+\end{itemize}
+
+Para el desarrollo de lógica en dispositivos, micro controladores o micro procesadores, java tiene dos buenas alternativas:
+\begin{itemize}
+\item Device I/O: Es una librería, provista nativamente en la implementación de OpenJDK que provee librerías estándares para acceder a pines de entrada/salida de cualquier plataforma embebida.\cite{deviceio} Es de código abierto y esta optimizada para ser usada con Java 8
+\item Pi4J: Esta librería nace para poder trabajar en Java sobre Raspberry Pi y arquitecturas derivadas.\cite{pi4j} 
+\end{itemize}
+
+\subsection{Scala}
+Scala es un lenguaje de programación similar a Java que unifica la programación orientada a objetos y la programación funcional. Es un lenguaje orientado a objetos puro en el sentido de que cada valor es un objeto. Tipos y comportamiento de los objetos son descritos por clases. Scala está diseñado para funcionar sin problemas con lenguajes orientados a objetos menos puras, como Java. En Scala las clases pueden llamar a los métodos de Java, crear objetos de Java, heredar de clases de Java e implementar interfaces de Java. Nada de esto requiere definiciones de interfaz o pegado de código.\cite{scala}\\
+
+Scala también se puede considerar un lenguaje funcional en el sentido de que cada función es un valor.Scala ha sido desarrollado a partir de 2001 en el laboratorio de métodos de programación de la Escuela Politécnica Federal de Lausana.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/scala.png}
+\caption{\label{fig:Scala}Logo de Scala}
+\vspace*{-10pt}
+\end{figure}
+\subsubsection{Principales frameworks y librerías}
+Scala no cuenta con un conjunto de frameworks tan amplia como otros lenguajes de programación, debido a su antigüedad. A pesar de ello cuenta ya con algunas librerías robustas como las siguientes:
+\begin{itemize}
+\item Scalaz: es una librería de Scala para la programación funcional. Proporciona estructuras de datos puramente funcionales para complementar las de la librería estándar de Scala. Define un conjunto de clases de tipo fundacional (por ejemplo, Functor, Monad) e instancias correspondientes para un gran número de estructuras de datos.\cite{scalaz}
+\item ScalaTest: Es la librería de pruebas más popular en el ecosistema de Scala. ScalaTest está diseñado para crecer con las demandas de sus usuarios, es decir, puede ampliar y componer los componentes básicos de ScalaTest fácilmente para atender cualquier requerimiento especial que pueda tener. Como resultado, ScalaTest puede escalar a proyectos de todos los tamaños, desde una persona que explora una nueva idea hasta grandes equipos que colaboran en software de misión crítica.\cite{scalatest}
+\end{itemize}
+
+\subsection{C++}
+C++ es un lenguaje de programación diseñado a mediados de los años 1980 por Bjarne Stroustrup. La intención de su creación fue el extender al lenguaje de programación C mecanismos que permiten la manipulación de objetos. C++ es un lenguaje multparadigma, fuertemente tipado y compilado. Una de las ventajas de C++ es la capacidad de sobrecarga de operadores, lo que le da un dinamismo al momento de trabajar con operaciones con objetos. \\
+
+Este lenguaje de programación es altamente utilizado en la programación de dispositivos debido a la capacidad de interactuar con sistemas operativos o controladores de manera muy eficiente.  
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.275\textwidth]{Figuras/cplusplus-logo.png}
+\caption{\label{fig:cpluysplus}Logo de C++}
+\vspace*{-10pt}
+\end{figure}
+
+\subsubsection{Principales frameworks y librerías}
+
+Existen infinidad de librerías para C++ para cualquier propósito. Para el uso y control de micro controladores tenemos:
+
+\begin{itemize}
+\item WiringPi: Es una librería especialmente diseñada para comunicarse con sensores y actuadores a través de pines de entrada/salida de dispositivos basado en la Raspberry Pi o derivados. WiringPi incluye una utilidad de línea de comandos gpio que puede usarse para programar y configurar los pines GPIO. Puede usar esto para leer y escribir los pines e incluso utilizarlo para controlarlos desde shell scripts.\cite{wiringpi}
+\item Librerías de Arduino: Es una librería embebida en dispositivos de arquitectura Arduino que provee una serie de funciones que extienden C++ para comunicarse con los puertos y pines que poseen.\cite{arduinoref}
+\end{itemize}
+
+
+
+
+
+

@@ -1,0 +1,584 @@
+%-----------------------------------------------------------------------------
+%	Marco Teórico: Hadoop
+%-----------------------------------------------------------------------------
+
+%	Sección cuatro: Hadoop
+\section{Hadoop}
+\lhead[\thepage]{\thesection. Hadoop}
+\subsection{Definición}
+Hadoop es un framework de código abierto para escribir y ejecutar aplicaciones distribuidas que procesan grandes cantidades de datos. La computación distribuida es un campo amplio y variado, pero las distinciones clave de hadoop son:
+\begin{itemize}
+\item Accesible: Haddop se ejecuta en grandes grupos de máquinas básicas o en servicios de computación en la nube como el Elastic Compute Cloud de Amazon (EC2).
+\item Robusto: Debido a que está diseñado para funcionar con hardware modesto, Hadoop esta diseñado con la suposición de que existirán frecuentes fallos de hardware. Puede manejar agilmente la mayoría de estos fallos.
+\item Escalable: Hadoop escala linealmente añadiendo más nodos al clúster para manejar un volumen mayor de datos.
+\item Simple: Hadoop permite a los usuarios escribir rápidamente código paralelo eficientemente.
+\end{itemize}
+
+Un clúster de Hadoop es un conjunto de máquinas conectadas en una misma en red. El almacenamiento y el procesamiento de datos se producen dentro de este conjunto de máquinas. Diferentes usuarios pueden enviar "trabajos" clientes individuales de Hadoop que pueden ser sus propias máquinas de escritorio en ubicación remotas al clúster de Hadoop.\cite{hadoopinaction}\\
+
+Hadoop fue creado por Doug Cutting, el creador de Apache Lucene, una biblioteca de búsqueda de texto ampliamente utilizada. Hadoop tiene sus orígenes en Apache Nutch, un motor de búsqueda web de código abierto, que forma parte del proyecto Lucene.\\ 
+
+En 2006 Doug Cutting se unió a Yahoo!, que proporcionó un equipo dedicado y los recursos para convertir Hadoop en un sistema que funcionara a escala web. Esto fue demostrado en febrero de 2008 cuando Yahoo! Anunció que su índice de búsqueda de producción estaba siendo generado por un clúster Hadoop de 10000 núcleos. Hadoop fue hecho un propio proyecto de alto nivel en Apache, confirmando su éxito y con una comunidad diversa y activa. En ese momento, Hadoop estaba siendo utilizado por muchas otras compañías además de Yahoo! Como Last.fm, Facebook y el New York Times.\\
+
+Hoy en día, Hadoop es ampliamente utilizado en las principales empresas. El papel de Hadoop como plataforma de almacenamiento y análisis de propósito general para grandes datos ha sido reconocido por la industria, y este hecho se refleja en el número de productos que utilizan o incorporan Hadoop de alguna manera. El soporte comercial de Hadoop está disponible en grandes proveedores de empresas establecidas, incluyendo EMC, IBM, Microsoft y Oracle, así como de compañías especializadas de Hadoop como Cloudera, Hortonworks y MapR.\cite{hadoopthedefguide}\\
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.275\textwidth]{Figuras/hadoop.jpg}
+\caption{\label{fig:hadoop}Logo de Hadoop}
+\vspace*{-10pt}
+\end{figure}
+
+\subsection{Arquitectura de Hadoop}
+Hadoop fue construido originalmente como la infraestructura para el proyecto de Nutch, que rastrea la tela y construye un índice del motor de búsqueda para las páginas rastreadas. Proporciona un sistema de archivos distribuido (HDFS) que puede almacenar datos a través de miles de servidores, y un medio de ejecutar el trabajo (map/reduce jobs) a través de esas máquinas, ejecutando las tareas cerca de los datos.\cite{hadoopArk}\\ 
+
+En el centro de la arquitectura de Hadoop se encuentra YARN que permite múltiples motores de procesamiento de datos como SQL interactivo, streaming en tiempo real, la ciencia de los datos y el procesamiento por lotes para manejar los datos almacenados en una sola plataforma, desbloqueando un enfoque totalmente nuevo a la analítica.\cite{hortonyarn}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.45\textwidth]{Figuras/hadoop_ark.jpg}
+\caption{\label{fig:arkhadoop}Arquitectura de Hadoop}
+\vspace*{-10pt}
+\end{figure}
+
+\subsubsection{Hadoop Common}
+Hadoop Common es el conjunto de librerías y utilidades necesarias para el resto de módulos que integran Hadoop. También se encarga de la abstracción del sistema operativo y de la reutilización de los componentes de Java a través de los componentes. Esta compuesto por tres elementos:
+
+\begin{itemize}
+\item Commons Proper: El repositorio de componentes de java reutilizable.
+\item Commons Sandabox: Un espacio de trabajo para el desarrollo de componentes en Java.
+\item Commons Dormant: Un repositorio de componentes que se encuentran inactivos en la actualidad. 
+\end{itemize}
+
+\subsubsection{Hadoop Distributed File System}
+
+El Sistema de Archivos Distribuidos Hadoop (HDFS) es un sistema de archivos distribuido diseñado para ejecutarse en hardware de productos básicos. HDFS es altamente tolerante a fallos y está diseñado para ser desplegado en hardware de bajo costo. HDFS proporciona un alto rendimiento de acceso a los datos de aplicación y es adecuado para aplicaciones que tienen grandes conjuntos de datos. HDFS relaja algunos requisitos POSIX para permitir el acceso de transmisión a los datos del sistema de archivos. HDFS fue construido originalmente como la infraestructura para el proyecto de motor de búsqueda web Apache Nutch. HDFS es ahora un subproyecto Apache Hadoop.\cite{hdfshadoop}\\
+
+HDFS está optimizado para operaciones de alto rendimiento y de lectura intensiva y es resistente a fallos en el clúster. No evita los fallos, pero es improbable la perdida de datos, ya que de HDFS realiza de forma predeterminada múltiples copias de cada uno de sus bloques de datos. Ademas, HDFS es un sistema de "write once, read many" es decir una vez se crea el archivo, la API del sistema de archivos sólo  le permite anexar al archivo, no sobre escribirlo. Como resultado, HDFS normalmente no es adecuado para las aplicaciones normales de procesamiento de transacciones en linea (OLTP).\\
+
+La mayoría de los usos de HDFS son para lecturas secuenciales de archivos grandes. Estos archivos se dividen en bloques, por defecto de 64 MB y estos bloques se distribuyen entre los nodos del servidor. HDFS no asume que los discos subyacentes del host están protegidos por RAID, por lo que de forma predeterminada se realizan tres copias de cada bloque y se colocan en diferentes nodos del clúster\cite{FieldGuideHadoop}, como se puede notar en la figura \ref{fig:hdfs}.\\
+
+HDFS tiene una arquitectura maestro-esclavo. Un clúster HDFS consta de un único NameNode, un servidor maestro que gestiona el espacio de nombres del sistema de archivos y regula el acceso a los archivos por parte de los clientes. Además, hay un número de DataNodes, por lo general uno por nodo en el clúster, que gestionan el almacenamiento adjunto a los nodos en los que se ejecutan. HDFS expone un espacio de nombres de sistema de archivos y permite almacenar datos de usuario en archivos. Internamente, un archivo se divide en uno o más bloques y estos bloques se almacenan en un conjunto de DataNodes. NameNode ejecuta las operaciones del espacio de nombres del sistema de archivos como abrir, cerrar y cambiar el nombre de archivos y directorios. También determina la asignación de bloques a DataNodes. Los DataNodes son responsables de servir las peticiones de lectura y escritura de los clientes del sistema de archivos. Los DataNodes también realizan la creación, eliminación y replicación de bloques a partir de la instrucción del NameNode.\\
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.6\textwidth]{Figuras/hdfs1.png}
+\caption{\label{fig:hdfs}Estructura de HDFS}
+\vspace*{-10pt}
+\end{figure}
+
+\newpage
+El NameNode y DataNode son dos software diseñados para funcionar en máquinas modestas. Estas máquinas suelen ejecutar un sistema operativo GNU/Linux. HDFS se construye utilizando el lenguaje Java; Cualquier máquina que admita Java puede ejecutar el NameNode o el software DataNode. El uso del lenguaje Java significa que HDFS se puede desplegar en una amplia gama de máquinas. Un despliegue típico tiene una máquina dedicada que ejecuta sólo el software NameNode. Cada una de las otras máquinas del clúster ejecuta una instancia del software DataNode.\\ 
+
+La existencia de un único NameNode en un clúster simplifica enormemente la arquitectura del sistema. NameNode es el árbitro y el repositorio para todos los metadatos HDFS. El sistema está diseñado de tal manera que los datos de usuario nunca fluyen a través del NameNode. El NameNode mantiene el espacio de nombres del sistema de archivos. Cualquier cambio en el espacio de nombres del sistema de archivos o sus propiedades es registrado por NameNode. Una aplicación puede especificar el número de réplicas de un archivo que debe ser mantenido por HDFS. El número de copias de un archivo se denomina factor de replicación de ese archivo. Esta información es almacenada por el NameNode.\\
+
+La colocación de réplicas es fundamental para la fiabilidad y el rendimiento de HDFS. La optimización de la colocación de réplicas distingue a HDFS de la mayoría de los sistemas de archivos distribuidos. Para minimizar el consumo global de ancho de banda y la latencia de lectura, HDFS intenta satisfacer una solicitud de lectura de una réplica que esté más cerca del lector. Si existe una réplica en el mismo bastidor que el nodo del lector, entonces se prefiere esa réplica para satisfacer la petición de lectura. Si el clúster angg / HDFS abarca varios centros de datos, se prefiere una réplica residente en el centro de datos local en lugar de cualquier réplica remota.\cite{hdfshadoop}
+
+\subsubsection{Hadoop YARN}
+YARN (acronimo de \textit{Yet Another Resource Negotiator}, Otro negociador de recursos) es el manejador de recursos que utiliza Hadoop para sus operaciones. La idea fundamental de YARN es dividir las funcionalidades de la administración de recursos y la programación y monitoreo de trabajos en demonios separados. La idea es tener un ResourceManager global (RM) y por aplicación ApplicationMaster (AM). Una aplicación es un trabajo único o un grafo acíclico de trabajos directos.\cite{yarnhadoop}\\
+
+Los ResourceManager y NodeManager forman el framework para el cálculo de datos. El ResourceManager es la autoridad que arbitra los recursos entre todas las aplicaciones del sistema. El NodeManager es el agente del framework  que es responsable de los contenedores, supervisando su uso de recursos (CPU, memoria, disco, red) en cada maquina y reporta lo mismo al ResourceManager. EL ApplicationMaster es una biblioteca específica de framework y tiene la tarea de negociar recursos desde el ResourceManager y trabajar con el NodeManager para ejecutar y monitorear las tareas.\\
+
+ResourceManager tiene dos componentes principales: El Planificador y ApplicationsManager. El Planificador es responsable de asignar recursos a las diversas aplicaciones en ejecución sujetas a restricciones familiares de capacidades, colas, etc.\newpage El Planificador no lleva a cabo la supervisión o seguimiento del estado de la aplicación. Además, no ofrece garantías sobre el reinicio de tareas fallidas ya sea debido a fallos de la aplicación o fallos de hardware. El Planificador realiza su función basado en los requerimientos de recursos de las aplicaciones; Lo hace basándose en la noción abstracta de un recurso Container que incorpora elementos como memoria, CPU, disco, red, etc.\cite{yarnhadoop}\\
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.75\textwidth]{Figuras/yarn_lifecicle.jpg}
+\caption{\label{fig:yarnciclo}Ciclo de vida de las tareas de YARN}
+\vspace*{-10pt}
+\end{figure}
+
+\subsubsection{Hadoop MapReduce}
+
+MapReduce fue el primero y es el principal framework de programación para el desarrollo de aplicaciones en Hadoop. 
+Los jobs de MapReduce consisten en programas Java llamados Map y Reduce. Orquestados por el software de Hadoop, cada uno de los Mappers (interfaces del Map) se les entrega un trozo de datos para analizar.\cite{FieldGuideHadoop}\\
+
+Hadoop toma el resultado del jobs de los Map y lo ordena. Para cada map, se crea un valor de hash para asignarlo a un reduce en un paso llamado shuffle. El Reducer (Interfaz para el Reduce) sumaría todos los maps para cada tarea en su flujo de entrada y produciría una lista ordenada de resultados. Se puede pensar en los Mappers como programas que extraen datos de archivos HDFS en Maps y los Reducers como programas que toman la salida de los Mappers y agregan los resultados (vease figura \ref{fig:flujomapreduce}).\\
+
+Cabe destacar que la forma en que se ejecuta un job de MapReduce es a través de la petición de un cliente. A través de el envío de una petición a Hadoop. junto con el job se debe especificar la ubicación de los archivos de la entrada y de la salida en el sistema de archivos distribuido, los formatos de entrada y salida, y las clases que contienen las funciones Map y Reduce. Luego el JobTracker, un programa que coordina y administra los trabajos acepta la petición y monitorea, controla y administra la distribución de las tareas en un job para los nodos TaskTrackers.\newpage Generalmente hay un solo JobTracker por clúster Un TaskTracker administra las tareas en un proceso, como un Map o un Reduce. Puede existir uno o más procesos TaskTracker por nodo en el clúster. Finalmente los resultados son escritos en el sistema de archivos distribuidos.\cite{hadooptutorial} \\
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{Figuras/mapreduce_pipeline.jpg}
+\caption{\label{fig:flujomapreduce}Flujo de un proceso de MapReduce}
+\vspace*{-10pt}
+\end{figure}
+
+Gran parte del trabajo duro, es decir, dividir los conjuntos de datos de entrada, la asignación de los Mappers y Reducers a los nodos, barajando los datos de los Mappers a los Reducers y la escritura de los resultados finales a la HDFS se gestiona por Hadoop mismo. Los programadores simplemente tienen que escribir las funciones Map y Reduce. Los Map y los Reduce se escriben generalmente en Java y escribir el código de MapReduce no es trivial para los principiantes. Para ello, se han desarrollado plantillas de alto nivel para ello.\cite{FieldGuideHadoop}\\
+\vspace*{-20pt}
+
+\subsection{Ecosistema Hadoop}
+Hadoop ha crecido hasta constituir una gran familia de soluciones para el almacenamiento, gestión, interacción y análisis de grandes datos, integradas en un rico ecosistema de código abierto creado por la comunidad de la Apache Software Foundation. Su crecimiento es imparable, sobre todo, gracias a la febril actividad de su incubadora, que actualmente desarrolla decenas de proyectos sin restricciones,  que pueden funcionar de forma independiente o llegar a superponerse en funcionalidad.\cite{ecosistemahadoop}\\
+
+Como podemos ver en la figura \ref{fig:eco_hadoop}, muchas de las herramientas no solo utilizan los componentes básicos de Hadoop sino que también se ubican transversalmente sobre el framework para aprovechar de mejor manera las capacidades que provee. A continuación se mencionaran un conjunto de herramientas que proveen características mejoradas o agregadas a Hadoop, desde el punto de vista de almacenamiento, procesamiento, integración, operación. 
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.75\textwidth]{Figuras/eco_hadoop}
+\caption{\label{fig:eco_hadoop}Ecosistema de Hadoop}
+\vspace*{-10pt}
+\end{figure}
+
+\vspace*{-10pt}
+\newpage
+\subsubsection{Apache Accumulo}
+Apache Accumulo es una herramienta de almacenamiento clave-valor basada en el diseño de BigTable de Google. Accumulo almacena sus datos en HDFS de Apache Hadoop y utiliza Apache Zookeeper para el consenso. Mientras que muchos usuarios interactúan directamente con Accumulo, varios proyectos de código abierto utilizan Accumulo como su almacenamiento subyacente.\cite{AccumuloOfficial}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:accumulologo}Logo de Apache Accumulo}
+\vspace*{-10pt}
+\end{figure}
+Sus características principales son:
+\begin{itemize}
+
+\item Programación del lado del servidor: Accumulo tiene un mecanismo de programación (llamado Iterators) que puede modificar pares clave-valor en varios puntos en el proceso de gestión de datos.
+\item Control de acceso basado en celdas: Cada par clave-valor en Accumulo tiene su propia etiqueta de seguridad que limita los resultados de la consulta basándose en autorización de usuario.
+\item Diseñado para escalar: Accumulo se ejecuta en un clúster utilizando una o más instancias de HDFS. Los nodos se pueden agregar o quitar como la cantidad de datos almacenados en Accumulo cambie.
+\item Estable: Accumulo tiene un API para los clientes estable que sigue la versionamiento semántico. 
+\end{itemize}
+
+Por razones de seguridad interna, la Agencia de Seguridad Nacional de los Estados Unidos (NSA, por sus siglas en inglés) desarrolló Accumulo y luego donó el código a la fundación Apache. Existen muchas similitudes entre HBase y Accumulo, ya que ambos sistemas se basan en el BigTable de Google. Accumulo mejora ese modelo con su enfoque en seguridad y control de acceso basado en celdas. Cada usuario tiene un conjunto de etiquetas de seguridad, cadenas de texto simples.\cite{FieldGuideHadoop} El control de acceso a nivel de celda es importante para organizaciones con políticas complejas que rigen a quién se le permite ver datos. Permite la mezcla de diferentes conjuntos de datos con políticas de control de acceso para el acceso de grano fino a los conjuntos de datos que tienen algunos elementos sensibles. Aquellos con permiso para ver datos sensibles pueden trabajar junto a compañeros de trabajo sin esos privilegios. Ambos usuarios pueden acceder a los datos de acuerdo con sus permisos.\cite{accumulohorton}
+
+Sin Accumulo, esas políticas son difíciles de aplicar sistemáticamente, pero Accumulo codifica esas reglas para cada célula de datos individuales y controla el acceso de grano fino. Pero Accumulo brinda algo más que seguridad, también se puede ejecutar a gran escala, con muchos petabytes de datos y con cientos de miles de operaciones de ingestión y recuperación por segundo.
+
+\subsubsection{Apache HBase}
+Apache HBase es una base de datos NoSQL de código abierto que proporciona acceso en tiempo real de lectura y escritura a grandes conjuntos de datos y que se ejecuta en la parte superior de HDFS. HBase escala linealmente para manejar enormes conjuntos de datos con miles de millones de filas y millones de columnas, y combina fácilmente fuentes de datos que utilizan una amplia variedad de estructuras y esquemas diferentes. HBase se integra de forma nativa con Hadoop y funciona perfectamente junto con otros motores de acceso a datos a través de YARN.\\
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:hbaselogo}Logo de Apache HBase}
+\vspace*{-10pt}
+\end{figure}
+
+Apache HBase proporciona acceso aleatorio y en tiempo real a sus datos en Hadoop. Fue creado para alojar tablas muy grandes, haciéndole una gran opción para almacenar datos multi-estructurados o escasos. Los usuarios pueden consultar HBase para un punto en particular en el tiempo, haciendo consultas "flashback" posibles.\cite{hbasehorton}
+
+Sus características\cite{hbaseofficial} son:
+\begin{itemize}
+\item Escalabilidad lineal y modular.
+\item Consistencia estricta en lectura y escritura.
+\item Configuración y Sharding automático de tablas.
+\item Soporte automático de conmutación por error entre RegionServers.
+\item Convenientes clases base para respaldar trabajos Hadoop MapReduce con tablas de Apache HBase.
+\item API fácil de usar de Java para el acceso del cliente.
+\item Bloquea caché y filtros Bloom para consultas en tiempo real.
+\item Pasarela para tercero y un servicio Web REST-ful que soporta XML, Protobuf y opciones de codificación de datos binarios.
+\item Shell extensible basado en jruby (JIRB).
+\item Soporte para exportar métricas a través del subsistema de métricas Hadoop a archivos o Ganglia O vía JMX.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.35\textwidth]{Figuras/hbase_flow.jpg}
+\caption{\label{fig:hbase_flow}Flujo de trabajo de HBase}
+\vspace*{-10pt}
+\end{figure}
+
+HBase se utiliza a menudo para aplicaciones que pueden requerir filas escasas. Es decir, cada fila puede utilizar sólo algunas de las columnas definidas. Es rápido (como lo hace Hadoop) cuando el acceso a los elementos se realiza a través de la clave primaria o la definición del valor de la clave. Es altamente escalable y razonablemente rápido. A diferencia de las aplicaciones tradicionales HDFS, permite el acceso aleatorio a las filas, en lugar de búsquedas secuenciales.\\ 
+
+Aunque sea más rápido que MapReduce, no debe usar HBase para cualquier tipo de necesidades transaccionales, ni ningún tipo de análisis relacional. No admite ningún índice secundario, por lo que encontrar todas las filas donde una determinada columna tiene un valor específico es tedioso y debe realizarse en el nivel de la aplicación. HBase no tiene una operación JOIN. Esto debe hacerse por la aplicación individual. También debe proporcionar seguridad en el nivel de aplicación.\cite{FieldGuideHadoop}
+
+\subsubsection{Apache Hive}
+El software de almacenamiento de datos Apache Hive facilita la lectura, escritura y administración de conjuntos de datos grandes que residen en el almacenamiento distribuido y se consultan con la sintaxis SQL.\cite{hiveofficial}\\
+
+Hive proporciona funcionalidad estándar de SQL, incluyendo muchas de las características posteriores de SQL: 2003 y SQL: 2011 para análisis.El SQL de Hive también puede extenderse con código de usuario a través de funciones definidas por el usuario (UDF), agregados definidos por el usuario (UDAF) y funciones de tabla definidas por el usuario (UDTF). No hay un solo "Formato de Hive" en el que se deben almacenar los datos. Hive viene con conectores integrados para archivos de texto con coma y separadores (CSV, TSV).\cite{hivewiki} Hive define un lenguaje de consulta similar a SQL, llamado HQL, que permite a los usuarios familiarizados con SQL consultar los datos. Las consultas escritas en HQL son convertidas en código MapReduce por Hive y ejecutadas por Hadoop.\cite{FieldGuideHadoop}\\
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:hivelogo}Logo de Apache Hive}
+\vspace*{-10pt}
+\end{figure}
+
+Hive está diseñado para maximizar la escalabilidad (escala con más máquinas agregadas dinámicamente al clúster Hadoop), rendimiento, extensibilidad, tolerancia a fallos y acoplamiento suelto con sus formatos de entrada.\\
+
+Hive ofrece las siguientes características:
+\begin{itemize}
+\item Herramientas para facilitar el acceso a datos a través de SQL, permitiendo así tareas de almacenamiento de datos como extraer, transformar, cargar (ETL), reportar y analizar datos.
+\item Un mecanismo para imponer la estructura en una variedad de formatos de datos.
+\item Acceso a archivos almacenados directamente en HDFS o en otros sistemas de almacenamiento de datos como HBase.
+\item Ejecución de consultas a través de Apache Tez, Apache Spark o MapReduce.
+\item Lenguaje de procedimiento con HPL-SQL.
+\item recuperación de consultas a través de Hive LLAP, Apache YARN y Apache Slider.
+\end{itemize}
+
+Hive no está diseñado para cargas de trabajo de procesamiento de transacciones en línea (OLTP). Se utiliza mejor para tareas tradicionales de almacenamiento de datos.\cite{hivewiki}
+
+\subsubsection{Apache Pig}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:piglogo}Logo de Apache Pig}
+\vspace*{-10pt}
+\end{figure}
+
+Apache Pig es una plataforma para el análisis de grandes conjuntos de datos que consta de un lenguaje de alto nivel para expresar programas de análisis, junto con la infraestructura para la evaluación de los mismos. La característica sobresaliente de los programas de Pig es que su estructura es susceptible a la paralelización, lo que a su vez le permite manejar enormes cantidades de información.\cite{pigofficial}\\
+
+La capa de infraestructura de Pig se compone de un compilador que produce secuencias MapReduce, lo que permite a que los usuarios de Hadoop se enfoquen más en analizar los datos y dedicar menos tiempo en desarrollar aplicaciones MapReduce. El lenguaje de programación que utiliza Pig, Pig Latin, crea estructuras tipo SQL, de manera que, en lugar de escribir aplicaciones separadas de MapReduce, se pueda crear un script de Pig Latin el cual es automáticamente paralelizado y distribuido a través de un clúster.\cite{pigibm} Pig Latin tiene como propiedades claves las siguientes:
+
+\begin{itemize}
+\item Facilidad de programación. Es trivial lograr la ejecución paralela de simples "terrible paralelismo" de tareas de análisis de datos. Las tareas complejas compuestas de múltiples transformaciones de datos interrelacionadas se codifican explícitamente como secuencias de flujo de datos, haciéndolas fáciles de escribir, comprender y mantener.
+\item Oportunidades de optimización. La forma en que se codifican las tareas permite al sistema optimizar su ejecución automáticamente, permitiendo al usuario centrarse en la semántica en lugar de la eficiencia.
+\item Extensibilidad. Los usuarios pueden crear sus propias funciones para hacer un procesamiento de propósito especial.
+\end{itemize}
+
+Para lograr un mejor entendimiento sobre el objetivo de la creación de Pig, el equipo de desarrollo decidió definir una serie de enunciados que resumen el proyecto, mediante una similitud con el nombre:
+\begin{itemize}
+\item Pigs eat anything (Los cerdos comen de todo): Al igual que cualquier cerdo que come cualquier cosa, Pig puede operar con cualquier tipo de dato, sea éste estructurado, semi-estructurado o no estructurado.
+\item Pigs live anywhere (Los cerdos viven en cualquier lado): A pesar de que Pig fue inicialmente implementado en Hadoop, no está orientado solamente a esta plataforma. Su propósito es ser un lenguaje de procesamiento
+paralelo.
+\item Pigs are domestic animals (Los cerdos son animales domésticos): Pig está diseñado para ser controlado y modificado fácilmente por sus usuarios. Pig puede enriquecerse a través de funciones definidas por el usuario (UDF). Con el uso de UDFs se puede extender Pig para un procesamiento personalizado.
+\item Pigs Fly (Los cerdos vuelan): Pig procesa datos rápidamente. La intención es mejorar el rendimiento y no las características, lo que evita que demasiada funcionalidad le impida “volar”.
+\end{itemize}
+
+Pig proporciona una abstracción útil sobre MapReduce, es decir, permite escribir sentencias de manipulación de datos y consultas en un lenguaje de alto nivel y gracias a su modelo MapReduce subyacente es capaz de paralelizar automáticamente y escalar las operaciones realizadas proporcionando un fuerte apoyo para el trabajo con conjuntos de datos muy grandes.\cite{pigibm}
+
+\subsubsection{Apache Mahout}
+Apache Mahout es un nuevo proyecto de código abierto de la Apache Software Foundation con el objetivo principal de crear algoritmos escalables de aprendizaje automático que son gratuitos para usar bajo la licencia Apache. El proyecto está entrando en su segundo año, con un lanzamiento público en su haber. Mahout contiene implementaciones para agrupamiento, categorización, CF y programación evolutiva. Además, cuando es prudente, utiliza la librería Apache Hadoop para habilitar a Mahout para escalar con eficacia en la nube.\cite{mahoutibm2}\\
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:mahoutlogo}Logo de Apache Mahout}
+\vspace*{-10pt}
+\end{figure}
+
+El software Apache Mahout ofrece tres características principales:
+\begin{itemize}
+\item Un entorno de programación simple y extensible y un framework para la construcción de algoritmos escalables.
+\item Una amplia variedad de algoritmos hechos previamente para Scala + Apache Spark, H2O, Apache Flink, entre otros.
+\item Samsara, es un entorno de experimentación matemática vectorial con sintaxis similar a R que funciona a escala.\cite{mahoutofficial}
+\end{itemize}
+
+Mahout cuenta con varios algoritmos de clasificación, la mayoría de los cuales (con una excepción notable, el gradiente estocástico descendiente) están escritos para ejecutarse en Hadoop. Para que los algoritmos de clasificación de Mahout funcionen, se debe entrenar un modelo para que represente los patrones que serán identificados, y luego probados de nuevo contra un subconjunto de los datos. En la mayoría de los problemas de clasificación, una o más personas deben pasar y anotar manualmente un subconjunto de los datos que serán usados en el entrenamiento. No obstante y afortunadamente, en este caso el conjunto de datos ya está separado por proyecto, por lo que no hay necesidad de anotación manual.\cite{mahoutibm1}
+
+\subsubsection{Apache Flume}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:flumelogo}Logo de Apache Flume}
+\vspace*{-10pt}
+\end{figure}
+
+Flume es un servicio distribuido, confiable y disponible para recopilar, agregar y mover eficientemente grandes cantidades de datos de registro. Tiene una arquitectura simple y flexible basada en flujos de datos en streaming. Es robusto y tolerante a fallos con mecanismos de confiabilidad sintonizables y muchos mecanismos de recuperación y conmutación por error. Utiliza un modelo de datos extensible simple que permite la aplicación analítica en línea.\cite{flumeofficial}\\
+
+En Flume, las entidades con las que trabaja se llaman fuentes, decoradores y sumideros. Una fuente puede ser cualquier fuente de datos, y Flume tiene muchos adaptadores de fuente predefinidos. Un sumidero es el objetivo de una operación específica (y en Flume, entre otros paradigmas que usan este término, el sumidero de una operación puede ser la fuente para la siguiente operación descendente). Un decorador es una operación en el flujo que puede transformar el flujo de alguna manera, que podría ser para comprimir o descomprimir datos, modificar datos mediante la adición o eliminación de piezas de información, y mucho más.\cite{flumeibm}\\
+
+Flume soporta complejos flujos multi-usuario y fan-in y fan-out. Los eventos se organizan en un canal en cada agente y se entregan al siguiente agente de la cadena, finalmente se eliminan una vez que llegan al siguiente agente o HDFS, el sumidero final (véase figura \ref{fig:flume_ark}) Un proceso de Flume tiene un archivo de configuración que lista las fuentes, sumideros y canales para el flujo de datos. Casos de uso típicos incluyen cargar datos de registro en Hadoop.\cite{FieldGuideHadoop} YARN coordina la ingesta de datos de Apache Flume y otros servicios que proporcionan datos sin procesar en un clúster Hadoop.\cite{flumehorton}\\
+
+\vspace*{12pt}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.535\textwidth]{Figuras/flume_ark.png}
+\caption{\label{fig:flume_ark}Flujo de datos en Apache Flume}
+\vspace*{-10pt}
+\end{figure}
+
+\subsubsection{Apache Spark}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:sparklogo}Logo de Apache Spark}
+\vspace*{-10pt}
+\end{figure}
+
+Apache Spark es un sistema de computación de clúster rápido y de propósito general. Proporciona APIs de alto nivel en Java, Scala, Python y R, y un motor optimizado que soporta gráficos de ejecución general. También soporta un amplio conjunto de herramientas de alto nivel, como Spark SQL para SQL y procesamiento de datos estructurado, MLlib para el aprendizaje automatizado, GraphX para procesamiento de gráficos y Spark Streaming.\cite{sparkofficial} Se puede apreciar su arquitectura en la figura \ref{fig:spark_ark}.\\
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.425\textwidth]{Figuras/spark_ark.png}
+\caption{\label{fig:spark_ark}Arquitectura de Apache Spark}
+\vspace*{-10pt}
+\end{figure}
+
+Spark está diseñado para proporcionar un modelo más flexible que soporta muchas de las aplicaciones multipass que vacilan en MapReduce. Logra este objetivo aprovechando la memoria principal siempre que sea posible a fin de reducir la cantidad de datos que se escriben y leer desde el disco. A diferencia de Pig y Hive, Spark no es una herramienta para hacer MapReduce más fácil de usar. Es un reemplazo completo de MapReduce que incluye su propio motor de ejecución de trabajo.\cite{FieldGuideHadoop} Spark opera con tres ideas principales:
+
+\begin{itemize}
+\item Resilient Distributed Dataset (RDD): Los RDD (conjuntos de datos elasticos distribuidos) contienen datos que se desea transformar o analizar. Pueden ser leídos de una fuente externa, como un archivo o una base de datos, o pueden ser creados por una transformación.
+\item Transformación: Una transformación modifica un RDD existente para crear un nuevo RDD. Por ejemplo, un filtro que extrae mensajes ERROR de un archivo de registro sería una transformación.
+\item Acción: Una acción analiza un RDD y devuelve un solo resultado. Por ejemplo, una acción contaría el número de resultados identificados por un filtro ERROR. El lenguaje de programación mas usado con Spark es Scala. Esto no quiere decir que Scala sea la única manera de trabajar con Spark. El proyecto también tiene un fuerte soporte para Java y Python, pero cuando se agregan nuevas API o características, aparecen primero en Scala.
+\end{itemize}
+
+Las bibliotecas adicionales, construidas encima del núcleo, permiten diversas cargas de trabajo para streaming, SQL y aprendizaje automatizado. Spark está pensado para ser usado en la ciencia de los datos y su abstracción la facilita. Los científicos de datos suelen utilizar el aprendizaje automatizado, un conjunto de técnicas y algoritmos que pueden aprender de los datos. Estos algoritmos son a menudo iterativos, y la capacidad de Spark para almacenar en caché el conjunto de datos en la memoria acelera grandemente tal procesamiento de datos iterativo, haciendo de Spark un motor de procesamiento ideal para implementar tales algoritmos.\\
+
+Spark también incluye MLlib, una biblioteca que proporciona un creciente conjunto de algoritmos de máquinas para técnicas comunes de ciencias de la información: Clasificación, Regresión, Filtrado Colaborativo, Agrupamiento y Reducción de Dimensionalidad. El API de Pipelines de aprendizaje automatizado de Spark es una abstracción de alto nivel para modelar un flujo de trabajo completo de ciencias de datos. El paquete de Pipelines de aprendizaje automatizado en Spark modela un típico flujo de trabajo de aprendizaje de máquina y proporciona abstracciones como Transformer, Estimator, Pipeline y Parameters. Esta es una capa de abstracción que hace que los científicos de datos sean más productivos.\cite{sparkhorton}
+
+\subsubsection{Apache Kafka}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:kafkalogo}Logo de Apache Kafka}
+\vspace*{-10pt}
+\end{figure}
+
+Kafka es un sistema de mensajería de publicación-suscripción distribuido que está diseñado para ser rápido, escalable y duradero. Al igual que muchos sistemas de mensajería de publicación-suscripción, Kafka mantiene la alimentación de los mensajes en temas. Los productores pueden escribir datos en los temas y los consumidores pueden leerlos en los temas. Al ser Kafka es un sistema distribuido, los temas se reparten y se replican a través de múltiples nodos.\\
+
+Los mensajes son simplemente las matrices de bytes y los desarrolladores pueden utilizar para almacenar cualquier objeto en cualquier formato. Es posible adjuntar una clave a cada mensaje, en cuyo caso se le garantiza a los productores que todos los mensajes con la misma clave llegarán a la misma partición. Cuando se consume de un tema, es posible configurar un grupo de múltiples consumidores. Cada consumidor en un grupo de consumidores leerá los mensajes de un único subconjunto de particiones en cada tema que se suscriban, por lo que cada mensaje se entrega a un consumidor en el grupo, y todos los mensajes con la misma clave llegan al mismo consumidor.\\
+
+Lo que hace único a Kafka es que trata cada tema particionado como una bitácora (un conjunto ordenado de mensajes). Cada mensaje en una partición se le asigna un desplazamiento único. Kafka no intenta realizar un seguimiento de los mensajes que fueron leídos por cada consumidor y sólo retener los mensajes no leídos, más bien, Kafka se reserva todos los mensajes por una cantidad fija de tiempo y los consumidores son responsables de rastrear su ubicación en cada registro. En consecuencia, Kafka puede soportar un gran número de consumidores y retener grandes cantidades de datos con muy poca sobrecarga.\cite{kafkacloudera}\\ 
+
+Kafka tiene cuatro APIs fundamentales:
+\begin{itemize}
+\item La API del productor permite que una aplicación para publicar un flujo de registros a uno o más temas Kafka.
+\item La API del consumidor permite que una aplicación pueda suscribirse a uno o más temas y procesar el flujo de los registros producidos con ellos.
+\item El API de streams permite que una aplicación pueda actuar como un procesador de flujos, el consumo de un flujo de entrada de uno o más temas y producir un flujo de salida a uno o más temas de salida, transformando de manera efectiva el flujo de entrada a un flujo de salida.
+\item La API de conectores permite la construcción y el funcionamiento de productores o consumidores reutilizables que se conecten con los temas de Kafka a las aplicaciones existentes o sistemas de datos.
+\end{itemize}
+
+Mediante la combinación de las suscripciones de almacenamiento y de baja latencia, las aplicaciones de transmisión de datos pueden  procesar datos pasados y futuros de la misma manera. Es decir una sola aplicación puede procesar, datos históricos almacenados, pero en lugar de terminar cuando llega al último registro que puede mantener el procesamiento de datos que llegue en el futuro. Del mismo modo para la transmisión de procesos de datos y la combinación de suscripción a eventos en tiempo real hacen posible el uso de Kafka para pipelines de baja latencia, pero la capacidad de almacenar datos de forma fiable hace que sea posible su uso para los datos críticos en los que se debe garantizar la entrega de datos o para la integración con los sistemas fuera de línea que  cargan los datos sólo periódicamente o puede ir darse de baja durante períodos prolongados de tiempo para el mantenimiento. Las instalaciones de procesamiento de flujo hacen posible la transformación de los datos a medida que llega.\cite{kafkaofficial}
+
+\subsubsection{Apache Storm}
+Apache Storm es un sistema de computación en tiempo real distribuido libre y abierto. Storm facilita el procesamiento fiable de flujos de datos sin límites, haciendo para el procesamiento en tiempo real lo que hizo Hadoop para el procesamiento por lotes. Storm es simple, se puede utilizar con cualquier lenguaje de programación.\cite{stormofficial}\\
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:stormlogo}Logo de Apache Storm}
+\vspace*{-10pt}
+\end{figure}
+
+Apache Storm agrega capacidades de procesamiento de datos en tiempo real confiables a Hadoop. Storm sobre YARN es una potente combinación para escenarios que requieren análisis en tiempo real, aprendizaje automatizado y monitoreo continuo de operaciones. Storm se integra con YARN a través de Apache Slider, YARN gestiona Storm mientras también considera los recursos del clúster para los componentes de gobernanza de datos, seguridad y operaciones de una moderna arquitectura de datos. Cinco características hacen que Storm sea ideal para cargas de trabajo de procesamiento de datos en tiempo real. Storm es:
+
+\begin{itemize}
+\item Rápido: Su rendimiento ha sido medido con el procesamiento de un millón de mensajes de 100 bytes por segundo por nodo.
+\item Escalable: Con cálculos paralelos que se ejecutan a través de un grupo de máquinas.
+\item Tolerante a las fallas: Cuando los demonios mueren, Storm los reiniciará automáticamente. Si un nodo muere, el demonio se reiniciará en otro nodo.
+\item Confiable: Storm garantiza que cada unidad de datos (tupla) se procesará al menos una vez o exactamente una vez. Los mensajes sólo se reproducen cuando hay fallos.
+\item Fácil de operar - las configuraciones estándar son adecuadas para la producción desde el primer día. Una vez desplegado, Storm es fácil de operar.
+\end{itemize}
+
+En Storm, un flujo de trabajo se denomina "topología", con entradas llamadas "picos" y transformaciones llamadas "pernos". Es importante tener en cuenta que las topologías de Storm son muy diferentes de las de MapReduce porque los trabajos tienen un principio y un final mientras que las topologías no. La intención es que una vez que se define una topología, los datos seguirán fluyendo desde su pico y serán procesados a través de una serie de pernos.\cite{FieldGuideHadoop} Las topologías de Storm están dispuestas en forma de grafo dirigido acíclico (DAG). Los flujos de datos entre los componentes es representado como ese grafo. Cada componente consume uno o más flujos de datos, y puede emitir opcionalmente una o más flujos. En la figura \ref{fig:storm_dag} muestra cómo los flujos de datos entre los componentes en una topología básica para contar el número de palabras.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.7\textwidth]{Figuras/apache-storm-topology.png}
+\caption{\label{fig:storm_dag} Ejemplo de grafo dirigido acíclico en una topologia para Storm}
+\vspace*{-10pt}
+\end{figure}
+
+Los componentes del pico introducen datos en una topología. Emiten una o más flujos en la topología. Los componentes del perno consumen los flujos emitidos por los picos u otros pernos. Los pernos opcionalmente pueden emitir flujos en la topología. Los pernos también son responsables de escribir datos en servicios externos o almacenamiento, como HDFS, Kafka o HBase.	
+
+\subsubsection{Apache Falcon}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:falconlogo}Logo de Apache Falcon}
+\vspace*{-10pt}
+\end{figure}
+
+Apache Falcon es un motor de gestión de datos que define, programa y supervisa las políticas de gestión de datos. Falcon permite a los administradores de Hadoop definir centralmente sus líneas de datos y a continuación, Falcon utiliza esas definiciones para generar automáticamente flujos de trabajo en Apache Oozie. El equipo de InMobi inició el proyecto para satisfacer sus necesidades de políticas para administrar la forma en que fluían esos datos a través de su clúster, específicamente para replicación, gestión del ciclo de vida y linaje y trazabilidad de datos.\cite{falconhorton}\\
+
+Apache Falcon simplifica los flujos de trabajo complicados de gestión de datos en las definiciones de entidades generalizadas. Falcon hace mucho más fácil:
+
+\begin{itemize}
+\item Definir pipelines de datos
+\item Monitorear los pipelines de datos en coordinación con Ambari.
+\item Trazar pipelines para dependencias, etiquetado, auditorias y linaje.
+\end{itemize}
+
+Los clústeres Hadoop maduros pueden tener cientos o miles de trabajos para el coordinador de Oozie. A ese nivel de complejidad, resulta difícil administrar tantos conjuntos de datos y definiciones de procesos. Esto resulta en algunos errores comunes. Los procesos pueden usar copias incorrectas de conjuntos de datos. Los conjuntos de datos y los procesos pueden duplicarse y cada vez es más difícil rastrear dónde se originó un conjunto de datos determinado.\\
+
+Falcon aborda estos desafíos de administración de datos con entidades de alto nivel y reutilizables que pueden definirse una vez y reutilizarse muchas veces. Las políticas de gestión de datos se definen en entidades Falcon y se manifiestan como flujos de trabajo de Oozie. Apache Falcon define tres tipos de entidades que se pueden combinar para describir todas las políticas y canalizaciones de administración de datos. Estas entidades son:
+
+\begin{itemize}
+\item Clúster.
+\item Feed (es decir, conjunto de datos).
+\item Proceso.
+\end{itemize}
+
+\subsubsection{Apache Sqoop}
+Apache Sqoop es una herramienta diseñada para transferir de forma eficiente datos en masa entre Apache Hadoop y datos operacionales estructurados como bases de datos relacionales.\cite{sqoopofficial} Sqoop trabaja con bases de datos relacionales como Teradata, Netezza, Oracle, MySQL, Postgres y HSQLDB.\cite{sqoophorton}\\
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:sqooplogo}Logo de Apache Sqoop}
+\vspace*{-10pt}
+\end{figure}
+
+Sqoop (que significa SQL a Hadoop) está diseñado para transferir datos entre clústeres Hadoop y bases de datos relacionales. Es un proyecto de alto nivel de Apache desarrollado por Cloudera, ahora en el dominio público. Mientras que Sqoop automatiza gran parte del proceso, se requiere cierto conocimiento SQL para que este trabajo funcione correctamente. El trabajo Sqoop se transforma en un job MapReduce que realiza el trabajo.\\
+
+Sqoop comenzará con la importación a Hadoop con una tabla de base de datos que se lea en Hadoop como un archivo de texto o en formato Avro o SequenceFile. También puede exportar un archivo HDFS a un sistema manejador de bases de datos. En este caso, el trabajo de MapReduce lee un conjunto de archivos delimitados por texto en HDFS en paralelo y los convierte en filas en un sistema manejador. Hay opciones para filtrar filas y columnas, alterar delimitadores y más.\cite{FieldGuideHadoop}\\
+
+La importación se realiza en dos pasos como se muestra en la figura \ref{fig:import_sqoop} a continuación. En el primer paso Sqoop explora la base de datos para reunir los metadatos necesarios para los datos que se importan. El segundo paso es un trabajo Map de Hadoop que Sqoop envía al clúster. Es este trabajo el que realiza la transferencia de datos real utilizando los metadatos capturados en el paso anterior. Los datos importados se guardan en un directorio de HDFS basado en la tabla que se importa. Como es el caso con la mayoría de los aspectos de la operación de Sqoop, el usuario puede especificar cualquier directorio alternativo donde los archivos deben ser poblados.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.4\textwidth]{Figuras/import_sqoop.jpg}
+\caption{\label{fig:import_sqoop} Proceso de importación de datos usando Sqoop}
+\vspace*{-10pt}
+\end{figure}
+
+En algunos casos, los datos procesados por los pipelines Hadoop pueden ser necesarios en los sistemas de producción para ayudar a ejecutar funciones empresariales críticas adicionales. Sqoop puede utilizarse para exportar dichos datos a almacenes de datos externos según sea necesario. La exportación se realiza en dos pasos, como se muestra en la figura \ref{fig:export_sqoop}. El primer paso es explorar la base de datos para los metadatos, seguido del segundo paso de transferir los datos. Sqoop divide el conjunto de datos de entrada en divisiones y luego utiliza tareas Map individuales para empujar las divisiones a la base de datos. Cada tarea Map realiza esta transferencia a través de muchas transacciones con el fin de asegurar un rendimiento óptimo y una utilización mínima de los recursos.\cite{sqoopcloudera}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.4\textwidth]{Figuras/export_sqoop.jpg}
+\caption{\label{fig:export_sqoop} Proceso de exportación de datos usando Sqoop}
+\vspace*{-10pt}
+\end{figure}
+
+\subsubsection{Apache Knox}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:knoxlogo}Logo de Apache Knox}
+\vspace*{-10pt}
+\end{figure}
+
+La puerta de enlace de Apache Knox es un sistema que proporciona un punto de autenticación y acceso únicos a los servicios de Apache Hadoop en un clúster. La puerta de enlace de Knox simplifica la seguridad de Hadoop para los usuarios que acceden a los datos del clúster y ejecuta trabajos y operadores que controlan el acceso y gestionan el clúster. La puerta de enlace se ejecuta como un servidor, o un clúster de servidores, proporcionando acceso centralizado a uno o varios clústeres de Hadoop.\cite{knoxibm}\\
+
+La API de Knox está diseñada como un proxy inverso con consideración de la capacidad de conexión en las áreas de cumplimiento de políticas, a través de proveedores y los servicios de back-end para los que propone las solicitudes.\\
+
+La aplicación de políticas abarca reglas de autenticación, federación, autorización, auditoría, despacho, hostmapping y reescritura de contenido. La política se aplica a través de una cadena de proveedores que se definen en el descriptor de despliegue de topología para cada clúster de Hadoop habilitado por Knox. La definición del clúster también se define dentro del descriptor de despliegue de topología y proporciona la puerta de enlace de Knox con el diseño del clúster para propósitos de enrutamiento y traducción entre URLs orientadas al usuario y elementos internos del clúster.\\
+
+Cada clúster de Apache Hadoop que está protegido por Knox tiene su conjunto de APIs REST representadas por una única ruta de contexto de aplicación específica de clúster. Esto permite que la puerta de enlace de Knox proteja a varios clústeres y presente al consumidor de la API de REST con un único punto final para el acceso a todos los servicios requeridos, a través de los múltiples clústeres.\\
+
+Simplemente escribiendo un descriptor de implementación de la topología en el directorio de topologías de la instalación de Knox, se procesa una nueva definición de clúster de Hadoop, se configuran los proveedores de cumplimiento de políticas y se pone a disposición de los usuarios del API la ruta de contexto de la aplicación.\cite{knoxofficial}
+
+\subsubsection{Apache Ranger}
+Ranger es un framework para permitir, supervisar y administrar la seguridad integral de datos a través de la plataforma Hadoop. Con la llegada de Apache YARN, la plataforma Hadoop puede ahora soportar una verdadera arquitectura de lago de datos. Las empresas pueden ejecutar varias cargas de trabajo, en un entorno multi-inquilino. La seguridad de los datos dentro de Hadoop evoluciono para soportar múltiples casos de uso para el acceso a los datos, al tiempo que proporciona un marco para la administración central de las políticas de seguridad y el monitoreo del acceso de los usuarios.\cite{rangerofficial}\\
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:rangerlogo}Logo de Apache Ranger}
+\vspace*{-10pt}
+\end{figure}
+
+Apache Ranger tiene los siguientes objetivos:
+\begin{itemize}
+\item Administración de seguridad centralizada para administrar todas las tareas relacionadas con la seguridad en una interfaz de usuario central o con las API de REST.
+\item Autorización de grano fino para realizar una acción y / o operación específica con el componente / herramienta de Hadoop y gestionarse a través de una herramienta de administración central.
+\item Estandarizar el método de autorización en todos los componentes de Hadoop.
+\item Soporte mejorado para diferentes métodos de autorización - Control de acceso basado en roles, control de acceso basado en atributo, etc.
+\item Centralizar la auditoría de acceso de usuarios y acciones administrativas (relacionadas con la seguridad) dentro de todos los componentes de Hadoop.
+\end{itemize}
+
+Con la consola de Ranger, los administradores de seguridad pueden administrar fácilmente las directivas de acceso a archivos, carpetas, bases de datos, tablas o columnas. Estas directivas se pueden establecer para usuarios o grupos individuales y, a continuación, se aplican de forma consistente en la pila de aplicaciones de Hadoop.
+
+El servicio de administración de claves de Ranger (Ranger KMS) proporciona un servicio escalable de administración de claves criptográficas para la encriptación HDFS "datos en reposo". Ranger KMS se basa en el Hadoop KMS originalmente desarrollado por la comunidad Apache y amplía su funcionalidad nativa permitiendo a los administradores del sistema almacenar claves en una base de datos segura.\cite{rangerhorton}
+
+Ranger también proporciona a los administradores de seguridad una visibilidad profunda en su entorno Hadoop a través de una ubicación de auditoría centralizada que realiza el seguimiento de todas las solicitudes de acceso en tiempo real y admite varias fuentes de destino, incluyendo HDFS.
+
+\subsubsection{Apache Ambari}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:ambarilogo}Logo de Apache Ambari}
+\vspace*{-10pt}
+\end{figure}
+
+Apache Ambari tiene como objetivo hacer más sencilla la gestión de Hadoop mediante el desarrollo de software para el aprovisionamiento, gestión y supervisión de clústeres Apache Hadoop. Ambari proporciona una interfaz de usuario intuitiva y fácil de usar para la administración de Hadoop, respaldada por sus APIs RESTful.\cite{ambariofficial}\\
+
+Con Ambari, los operadores de Hadoop obtienen los siguientes beneficios\cite{ambarihorton}:
+
+\begin{itemize}
+\item Instalación, configuración y administración simplificadas: Ambar permite crear, administrar y monitorear clusters a gran escala fácil y eficientemente. Elimina las conjeturas de la configuración con las Configuraciones Inteligentes y las Recomendaciones de Cluster. Permite la creación de clústeres automatizados y repetibles con Ambari Blueprints.
+\item Configuración de seguridad centralizada:  Reduce la complejidad para administrar y configurar la seguridad de clúster en toda la plataforma. Ayuda a automatizar la configuración y configuración de capacidades avanzadas de seguridad de clúster como Kerberos y Apache Ranger
+\item Visibilidad completa en la salud del clúster. Asegúrese de que su clúster está sano y disponible con un enfoque holístico de monitoreo. Configura alertas predefinidas basadas en las mejores prácticas operativas para el monitoreo de clústeres. Captura y visualiza métricas operativas críticas (usando Grafana) para análisis y solución de problemas. 
+\item Altamente extensible y adaptabl: Ambari ajusta Hadoop de forma transparente en su entorno empresarial. Altamente extensible con Ambari Stacks para llevar servicios personalizados bajo administración, y con Ambari Views para personalizar la interfaz web de Ambari.
+\end{itemize}
+
+\subsubsection{Apache Oozie}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:oozielogo}Logo de Apache Oozie}
+\vspace*{-10pt}
+\end{figure}
+
+Apache Oozie es una aplicación web Java utilizada para programar los trabajos de Apache Hadoop. Oozie combina múltiples trabajos secuencialmente en una unidad lógica de trabajo. Está integrado con la pila Hadoop, con YARN como su centro de arquitectura, y soporta los trabajos de Hadoop para Apache MapReduce, Apache Pig, Apache Hive y Apache Sqoop. Oozie también puede programar trabajos específicos para un sistema, como programas Java o scripts de shell.\cite{ooziehorton}
+
+Hay dos tipos básicos de trabajos de Oozie:
+\begin{itemize}
+\item Los jobs de Oozie Workflow son grafos dirigidos acíclicos (DAG), que describen qué acciones dependen de las acciones anteriores que terminan exitosamente. Esto se define en un archivo XML grande (en realidad HPDL, Hadoop Process Definition Language).\cite{FieldGuideHadoop}
+\item Los Oozie Coordinator son trabajos recurrentes de Oozie Workflow que son accionados por la disponibilidad del tiempo y de datos.
+\end{itemize}
+
+Oozie Bundle proporciona una forma de empaquetar múltiples trabajos de coordinador y flujo de trabajo y administrar el ciclo de vida de dichos trabajos.
+
+\subsubsection{Apache ZooKeeper}
+ZooKeeper es un servicio centralizado para mantener información de configuración, nombrar, proporcionar sincronización distribuida y proporcionar servicios de grupo. Todos estos tipos de servicios se utilizan de alguna forma u otra mediante aplicaciones distribuidas. Cada vez que se implementan requieren una gran cantidad de trabajo que pasan por la fijación de los errores y las condiciones de carrera que son inevitables. Debido a la dificultad de implementar este tipo de servicios, las aplicaciones suelen inicialmente escatimar en ellos, lo que los hace frágiles ante la presencia de cambios y difíciles de manejar. Incluso cuando se realiza correctamente, las diferentes implementaciones de estos servicios conducen a la complejidad de la administración cuando se implementan las aplicaciones.\cite{zookeeperofficial}\\
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:zookeeperlogo}Logo de Apache Zookeeper}
+\vspace*{-10pt}
+\end{figure}
+
+Hadoop y HDFS son herramientas eficaces para distribuir trabajo en muchas máquinas, pero a veces es necesario compartir rápidamente pequeños bits de información entre varios procesos simultáneamente en ejecución. ZooKeeper se construye exactamente para este tipo de necesidades: es un mecanismo efectivo para almacenar y compartir pequeñas cantidades de datos de estado y configuración en muchas máquinas.\\
+
+Mejor aún, el almacenamiento de la información de conexión en ZooKeeper permite a los analíticos acceder rápidamente a la información al mismo tiempo que proporciona un mecanismo sencillo para actualizaciones. ZooKeeper no pretende llenar el espacio de HBase o cualquier otra base de datos. De hecho, hay protecciones incorporadas en ZooKeeper para asegurar que la gente no intenta usarlo como un gran almacén de datos. ZooKeeper es, sin embargo, la mejor alternativa para compartir poca información en el entorno.\cite{FieldGuideHadoop}\\
+
+ZooKeeper permite que los procesos distribuidos se coordinen entre sí a través de un espacio de nombres jerárquico compartido de los registros de datos (llamados registros znodes), al igual que un sistema de archivos. A diferencia de los sistemas de archivos normales, ZooKeeper proporciona a sus clientes un alto rendimiento, baja latencia, acceso altamente ordenado y estrictamente accesible a los znodes. Los aspectos de rendimiento de ZooKeeper permiten su uso en grandes sistemas distribuidos. Los aspectos de confiabilidad le impiden convertirse en el único punto de falla en los grandes sistemas. Su ordenamiento estricto permite que las primitivas sofisticadas de sincronización sean implementadas en el cliente.\cite{zookeeperwiki}
+
+\subsection{Distribuciones disponibles}
+
+Hadoop es distribuido a través de la Apache Software Foundation. Sin embargo muchas organizaciones desean implementar su plataforma tecnológica para tratar con grandes volúmenes de datos, en una cantidad gigantesca de procesos distintos e integrar hadoop con un conjunto herramientas del ecosistema no siempre es una alternativa valida, por lo que hay compañías que distribuyen soluciones que proveen de Hadoop y un stack completo de herramientas integradas que cumplen con los requerimientos indispensables para llevar a cabo dichos procesos. Las tres principales soluciones (distribuciones) de Hadoop son, Cloudera Distribution Hadoop, Hortonworks Data Platform y MapR Distribution.
+
+\subsubsection{Cloudera}
+Cloudera (figura \ref{fig:cloudera}) distribuye una plataforma de proyectos de código abierto incluyendo la Distribución de Cloudera Apache Hadoop o CDH. Además, Cloudera ofrece a sus clientes empresariales una familia de productos y servicios que complementan la plataforma de Apache Hadoop. Estos incluyen sesiones de capacitación integral, servicios de arquitectura y soporte técnico para clústeres Hadoop en desarrollo o en producción. Sirven a una amplia gama de clientes incluyendo el comercio minorista, el gobierno, el servicio financiero, la salud, las ciencias biológicas, los medios digitales, la publicidad, las redes y las empresas de telefonía.\cite{hadoopwiki}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/cloudera.png}
+\caption{\label{fig:cloudera}Logo de Cloudera}
+\vspace*{-10pt}
+\end{figure}
+
+Para ello Cloudera provee no solo del Hadoop como núcleo de su solución sino un conjunto de herramientas del ecosistema  100\% código abierto que la convierten en la distribución mas utilizada de Hadoop. Su Arquitectura se puede apreciar en la figura \ref{fig:arkcloudera}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.45\textwidth]{Figuras/cloudera_arck.png}
+\caption{\label{fig:arkcloudera}Arquitectura de Hadoop bajo la distribución Cloudera}
+\vspace*{-10pt}
+\end{figure}
+
+\subsubsection{Hortonworks}
+Como uno de los mas grandes distribuidores de Hadoop y de la mano de la comunidad, Hortoworks (figura \ref{fig:hortonworks}) provee de una de las distribuciones de Hadoop mas robustas y fáciles de instalar, administrar, usar, integrar y extender. Su distribución llamada Hortonworks Data Platform (HPD) es también completamente código abierto como su principal competidor, Cloudera. Hortoworks es provisto por soporte técnico, entrenamiento y servicios de terceros involucrados para las organizaciones de usuarios finales y proveedores de tecnología. Su arquitectura se puede observar en la figura \ref{fig:arkhortonworks}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.2\textwidth]{Figuras/hortonworks.png}
+\caption{\label{fig:hortonworks}Logo de Hortonworks}
+\vspace*{-10pt}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.375\textwidth]{Figuras/hortonworks_ark.png}
+\caption{\label{fig:arkhortonworks}Arquitectura de Hadoop bajo la distribución Hortoworks}
+\vspace*{-10pt}
+\end{figure}
+
+\subsubsection{MapR}
+MapR Technologies (figura \ref{fig:mapr}) es una empresa de soluciones tecnológicas enfocada en el análisis de datos. Ellos tienen una distribución de Hadoop adaptada a las necesidades de ello, incluyendo herramientas de diseño propio que optimizan las tareas de almacenamiento, flujos de datos y su propia perspectiva de MapReduce. La distribución de MapR se llama MapR Convegered Data Platform. \\
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.25\textwidth]{Figuras/MapR.png}
+\caption{\label{fig:mapr}Logo de MapR}
+\vspace*{-10pt}
+\end{figure}
+
+MapR Converged Data Platform integra Hadoop, Spark y Apache Drill con capacidades de base de datos en tiempo real, streaming de eventos globales y almacenamiento empresarial escalable para alimentar una nueva generación de grandes aplicaciones de datos. Su arquitectura se puede ver en la figura \ref{fig:arkmapr}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{Figuras/mapr_ark.jpg}
+\caption{\label{fig:arkmapr}Arquitectura de Hadoop bajo la distribución MapR}
+\vspace*{-10pt}
+\end{figure}

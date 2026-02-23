@@ -1,0 +1,592 @@
+%-----------------------------------------------------------------------------
+%	Marco Teórico: Internet de las Cosas 
+%-----------------------------------------------------------------------------
+
+%	Sección seis: Internet de las Cosas
+\section{Internet de las Cosas}
+\lhead[\thepage]{\thesection. Internet de las Cosas}
+\subsection{Definición}
+El termino ``Internet de las Cosas" (IoT por sus siglas en ingles) fue usado por primera vez en el año 1999 por el británico Kevin Ashton para describir un sistema en el que los objetos del mundo físico que podrían estar conectados al Internet por medio de sensores. Ashton acuñó el termino para ilustrar el poder de conectar Etiquetas de Identificación por Radio Frecuencia (RFID) usadas en las cadenas de suministro corporativas a Internet para contar y rastrear mercancías sin la necesidad de intervención humana.\cite{iotInternetSociety}\\
+
+Hoy en día, a pesar de lo mediático que se ha vuelto el término, el concepto de Internet de las Cosas no es universal y existen diferentes definiciones utilizadas por distintas organizaciones para describir o promover su visión particular de lo que significa el Internet de las Cosas.\\
+
+Algunas definiciones especifican el concepto de Internet o el Protocolo de Internet (IP), mientras que otros, quizás sorprendentemente, no lo hacen. La Internet Architecture Board (IAB) comienza RFC 7452 ``Architectural Considerations Smart Object Networking", con esta descripción:
+\begin{quote}
+\textit{El término ``Internet de las cosas" (IoT) denota una tendencia en la que un gran número de dispositivos embebidos utilizan los servicios de comunicación ofrecidos por los protocolos de Internet. Muchos de estos dispositivos, a menudo llamados ``objetos inteligentes", no son operados directamente por seres humanos, sino que existen como componentes en edificios o vehículos, o están dispersos en el medio ambiente.}\cite{rfc7452}
+\end{quote}
+
+Para la Internet Engineering Task Force (IETF), el termino ``redes de objetos inteligentes" se utiliza comúnmente referencia a Internet de las Cosas. En este contexto, los ``objetos inteligentes" son dispositivos que típicamente tienen restricciones importantes, como poder limitado, memoria y recursos de procesamiento o ancho de banda. El trabajo en el IETF se organiza en torno a requisitos específicos para lograr la interoperabilidad de la red entre varios tipos de objetos inteligentes.\\
+
+La Recomendación UIT-T Y.2060\cite{iut2060} de la Unión Internacional de Telecomunicaciones (UIT), \textit{Descripción general de Internet de los objetos} analiza el concepto de interconexión, pero no vincula específicamente la IOT a Internet:
+\begin{quote}
+\textit{3.2.2 Internet de las cosas (IoT): una infraestructura global para la sociedad de la información que permite servicios avanzados interconectando cosas (físicas y virtuales) basadas en tecnologías de información y comunicación interoperables existentes y en evolución.}
+
+\textit{Nota 1-A través de la explotación de las capacidades de identificación, captura de datos, procesamiento y comunicación, el IoT hace pleno uso de las cosas para ofrecer servicios a todo tipo de aplicaciones, asegurando al mismo tiempo que se cumplan los requisitos de seguridad y privacidad.}
+
+\textit{Nota 2-Desde una perspectiva más amplia, el IoT puede percibirse como una visión con implicaciones tecnológicas y sociales.}\cite{iut2060}
+\end{quote}
+
+Esta definición en una convocatoria de artículos para un tema temático de IEEE Communications Magazine vincula el IoT a los servicios en la nube:
+\begin{quote}
+Internet de las cosas (IoT) es un marco de desarrollo en el que todas las cosas tienen una representación y una presencia en Internet. Más específicamente, Internet de Cosas tiene como objetivo ofrecer nuevas aplicaciones y servicios que puenteen los mundos físico y virtual, en el que las comunicaciones de Máquina a Máquina (M2M) representan la comunicación base que permite las interacciones entre Cosas y aplicaciones en la nube.
+\end{quote}
+
+Todas las definiciones describen escenarios en los que la conectividad de red y la capacidad de cálculo se extienden a una constelación de objetos, dispositivos, sensores y elementos cotidianos que normalmente no se consideran computadoras. Esto permite a los dispositivos generar, intercambiar y consumir datos, a menudo con una mínima intervención humana. Las diversas definiciones de IoT no necesariamente están en desacuerdo, sino que enfatizan diferentes aspectos del fenómeno de IoT desde diferentes puntos focales y casos de uso.\cite{iotInternetSociety}
+
+\subsection{Modelos de Comunicación}
+Desde la perspectiva operacional, parte fundamental de como opera el Internet de las Cosas depende del modelo utilizado para interconectar los dispositivos con el Internet o con otros dispositivos. En el RFC-7452\cite{rfc7452} se describe un marco de desarrollo con 4 modelos de comunicación y sus características claves.
+\subsubsection{Comunicación Dispositivo a Dispositivo}
+El modelo de comunicación dispositivo a dispositivo es la manera mas simple de establecer pases de mensajes entre emisores y receptores. Un dispositivo se comunica directamente con uno o mas dispositivos a través de algún protocolo de red, incluido protocolo TCP/IP, Bluetooth, Z-Wave o ZigBee, como se muestra en la figura \ref{fig:d2d}.
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.6\textwidth]{Figuras/d2d.png}
+\caption{\label{fig:d2d}Modelo de comunicación dispositivo a dispositivo}
+\vspace*{-10pt}
+\end{figure}
+Este modelo de comunicación se utiliza comúnmente en aplicaciones como sistemas domóticos, que usualmente utilizan pequeños paquetes de datos de información para comunicarse entre dispositivos con necesidades de velocidad de datos relativamente bajas. Los dispositivos de IoT residenciales como bombillas, interruptores de luz, termostatos y cerraduras de puerta normalmente envían pequeñas cantidades de información entre sí n un escenario de domótica.\cite{iotInternetSociety}
+
+\subsubsection{Comunicación Dispositivo a la Nube}
+En un modelo de comunicación de dispositivo a nube, el dispositivo IoT se conecta directamente a un servicio en la nube conectándose a  Internet con un proveedor de servicios de aplicaciones para intercambiar datos y controlar el tráfico de mensajes (véase figura \ref{fig:d2c}). Este enfoque frecuentemente se aprovecha de los mecanismos de comunicación existentes, como las tradicionales conexiones por cable Ethernet o WiFi, para establecer una conexión entre el dispositivo y la red, que finalmente se conecta al servicio en la nube.\cite{iotInternetSociety}\\
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.45\textwidth]{Figuras/d2c.png}
+\caption{\label{fig:d2c} Modelo de comunicación dispositivo a la Nube}
+\vspace*{-10pt}
+\end{figure}
+
+Este modelo también aprovecha la capacidad de conexión a la red para poder realizar tareas de monitoreo, administración y utilización de manera remota el dispositivo. En algunos casos este modelo ofrece un valor agregado al usuario final extendiendo las capacidades del dispositivo, mas allá de las que le son nativas. 
+
+\subsubsection{Modelo Dispositivo a Puerta de Enlace}
+También llamado modelo dispositivo a aplicación de capa de puerta de enlace, este modelo busca que los dispositivos IoT se conecten a los servicios en la nube haciendo uso de una puerta de enlace (como se puede ver en la figura \ref{fig:d2g}), que actúa como intermediario y proporciona capacidades uso y traducción de mensajes de protocolos de red y seguridad.   
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.45\textwidth]{Figuras/d2g.png}
+\caption{\label{fig:d2g} Modelo de comunicación dispositivo a la puerta de enlace local}
+\vspace*{-10pt}
+\end{figure}
+
+Varias formas de este modelo se encuentran en los dispositivos de consumo actuales. En muchos casos, el dispositivo de puerta de enlace local es un teléfono inteligente que ejecuta una aplicación para comunicarse con un dispositivo y retransmitir datos a un servicio en la nube. Éste es a menudo el modelo empleado con artículos populares de consumo como las pulseras cuantificadoras. Estos dispositivos no tienen la habilidad nativa de conectarse directamente a un servicio en la nube, por lo que frecuentemente recurren a aplicaciones para teléfonos inteligentes para servir como una puerta de enlace para conectarse a la nube.\\
+
+La otra forma de este modelo de dispositivo a puerta de enlace es la aparición de dispositivos "hub" en aplicaciones de domótica. Estos son dispositivos que sirven como una puerta de enlace local entre dispositivos IoT individuales y un servicio en la nube, pero también pueden superar la brecha de interoperabilidad entre los dispositivos mismos. Por ejemplo, el concentrador de objetos inteligentes es un dispositivo de puerta de enlace autónomo que tiene transceptores Z-Wave y ZigBee instalados para comunicarse con ambas familias de dispositivos. Un inconveniente de este enfoque es que el desarrollo necesario del software y el sistema de puerta de enlace de capa de aplicación añade complejidad y costo al sistema en general.\cite{iotInternetSociety}
+
+\subsubsection{Modelo de Intercambio de datos en Back-End}
+El modelo de intercambio de datos en back-end se refiere a una arquitectura de comunicación que permite a los usuarios exportar y analizar datos de objetos inteligentes de un servicio en la nube en combinación con datos de otras fuentes. Esta arquitectura es compatible con "el deseo (del usuario) de conceder acceso a los datos de los sensores cargados a terceros". Una arquitectura de intercambio de datos en back-end permite que los datos recopilados de flujos desde los dispositivos IoT individuales sean agregados y analizados.\\
+
+Por ejemplo, un usuario corporativo a cargo de un complejo de oficinas estaría interesado en consolidar y analizar los datos de consumo de energía y servicios públicos producidos por todos los sensores de IoT y sistemas de utilidad habilitados para Internet en las instalaciones. Una arquitectura de intercambio de datos en back-end eficaz permitiría a una organización acceder y analizar fácilmente los datos en la nube producidos por todo el espectro de dispositivos. Además, este tipo de arquitectura facilita las necesidades de portabilidad de datos. Las arquitecturas eficientes de intercambio de datos en back-end permiten a los usuarios mover sus datos cuando cambian entre los servicios de IoT, rompiendo las barreras tradicionales de los almacenes de datos.\\
+
+El modelo de intercambio de datos en back-end sugiere que se necesita un enfoque de servicios en la nube de forma federada o interfaces de programación de aplicaciones en la nube (API) para lograr la interoperabilidad de los datos de dispositivos inteligentes alojados en la nube. En la figura \ref{fig:backendcompartido} se muestra una representación gráfica de este diseño.
+\vspace*{-10pt}
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.4\textwidth]{Figuras/backend_compartido.png}
+\caption{\label{fig:backendcompartido}Modelo de comunicación Back-end Compartido}
+\vspace*{-10pt}
+\end{figure}
+
+\subsection{Aplicaciones}
+El Internet de las cosas está llamada a ser la siguiente revolución tecnológica de la humanidad. La capacidad que los objetos cotidianos adquieran características de comunicación y nos permitan obtener y desplegar mayor cantidad de información. A su vez permite optimizar y automatizar procesos a una mayor escala, liberando a las personas de labores repetitivas y/o difíciles. Los campos de aplicación del Internet de las Cosas son el primer paso a una computación ubicua.\\ 
+
+Podemos categorizar en términos del campo de acción, los diversos dispositivos existentes y las aplicaciones posibles que tendrán. En la tabla \ref{tabla:categorias_dispositivos} veremos un resumen de estas configuraciones y algunos ejemplos de que dispositivos interconectados e inteligentes son referenciales a esos procesos.\cite{tablaiot}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{| m{3.2cm}| m{4.5cm}| m{6.6cm}|}
+\hline
+\multicolumn{3}{|c|}{Dispositivos de Internet de las Cosas} \\
+\hline 
+\centering Uso & \centering Descripción & \centering Ejemplos \tabularnewline \hline
+Personas & Dispositivos acareados o implantados en el cuerpo humano & Dispositivos (tecnologías vestibles o digeribles) para monitorear y mantener la salud y el bienestar. Administración de tratamientos, incremento en desempeño del ejercicio físico \\ \hline
+Hogar & Casas y edificios & Control de objetos y recursos del hogar y sistemas de seguridad\\ \hline
+Ventas & Tiendas y distribuidores a minoristas & Tiendas, bancos, restaurantes, estadios, cualquier lugar donde un consumidor obtenga un producto o un servicio. Ofertas en tiendas, optimización de inventarios \\ \hline
+Oficinas & Espacios de trabajo y de generación de conocimiento & Administración de recursos, seguridad en las oficinas. Productividad mejorada \\ \hline
+Fabricas & Entornos de producción estandarizados & Lugares donde tengan rutinas repetitivas de trabajo, incluyendo granjas o lineas de producción. Operaciones eficientes, uso de equipamiento optimizado y de inventarios \\ \hline
+Lugares de Construcción y extracción de material & Producción de materias primas & Infraestructuras en Minas, Petroleo y gas. Mantenimiento predictivo; seguridad laboral \\ \hline
+Vehículos & Sistemas dentro de vehículos & Vehículos incluyendo carros, camiones, barcos, aviones y trenes. Mantenimiento basado en condiciones del sistema. Diseños basados en uso. Analítica preventas \\ \hline
+\end{tabular}
+\caption{Dispositivos de Internet de las Cosas basados en su campo de uso según McKinsey Global Institute}
+\label{tabla:categorias_dispositivos}
+\end{table}
+
+\subsubsection{Hogares Inteligentes}
+EL hogar, es uno de los lugares donde la tecnología tiene un indice de adopción mayor. Es común observar como los objetos en los hogares adquieren capacidades mayores gracias a la inclusión de características de conexión e interacción con las personas innovadoras. Llevando a un nuevo nivel, las casas inteligentes son aquellas en la que los dispositivos como electrodomésticos, linea blanca, iluminación, calefacción, centros de entretenimiento y mecanismos de seguridad se comunican entre si, capturando y desplegando información, permitiendo monitorear lo que sucede en el hogar.\\
+
+Las casas inteligentes permiten a los propietarios personalizar y controlar sus entornos domésticos para una mayor seguridad y un eficiente manejo de la energía. Ya hay cientos de tecnologías IoT disponibles para monitorear y construir hogares inteligentes.
+Los fabricantes de productos de consumo como Belkin, Philips, Amazon y Haier se han establecido como empresas prominentes en este mercado.\cite{ibmappsiot} Ya existen multitud de situaciones que aprovechan el poder del Internet de las Cosas en los hogares. En lo que en la seguridad de los hogares se refiere.\\
+
+En lo que en la seguridad de los hogares se refiere el fuego es de lejos la principal causa de daños a la propiedad. Durante años, el pitido del detector de incendios ha sido la primera señal de humo en la casa, pero hay varios tipos de contaminantes que pueden amenazar nuestro entorno familiar y la calidad del aire, todo lo que podría conducir a daños materiales y daños a las personas en su interior. Un detector de dióxido de carbono mide los niveles de CO2 en el aire y advertir a la gente si los niveles son peligrosos. Ya que el CO2 es inodoro e indetectable sin ayuda, un detector puede ser un protector de la vida, sobre todo cuando se está conectado a un servicio de supervisión de emergencia. Algunos de los nuevos sensores no sólo detectan tanto humo y CO2, sino también pueden controlar la calidad general del aire en su casa y captar contaminantes como polvo, hollín, polen, la temperatura, la humedad, el estancamiento del aire, la contaminación, etc.\\  
+
+Un sensor de detección de humedad puede ayudar si una tubería de agua roto o atendiendo fenómenos similares. Estos sensores que alertan a las fugas en su casa para que pueda solucionar el problema inmediatamente y no después de que el daño ya está hecho. El sensor se puede colocar alrededor de calentadores de agua, lavavajillas, refrigeradores, fregaderos, bombas de suministro y cualquier artefacto en riesgo de fugas de agua. Si el sensor detecta un flujo de agua anómalo se envía una notificación a usted, para que pueda revisar el problema.\\
+
+Por otro lado, siempre buscamos obtener el mayor confort posible en nuestros hogares y automatizando procesos podemos dar un paso mas en esa búsqueda. El uso de sensores en puertas y ventanas permiten saber cuando la gente está entrando y saliendo de su casa e incluso puede encender las luces y apagarlas o saber cuales puertas se abren y cierran. Los sensores en puertas y ventanas son su también la primera línea de defensa para el hogar. Algunos sensores detectan incluso cuando una ventana se rompe por un intruso, alertando de una situación de robo. Una vez más, la tecnología inalámbrica le permite recibir notificaciones directamente a su teléfono o tableta y le permite alertar a  servicios policiales. El timbre de la puerta de vídeo es también un sensor antirrobo. Este dispositivo permite ver quién está en su puerta desde su teléfono inteligente o computador. Ya sea que usted está dentro, o si usted está en el trabajo y desea detectar quién está en la puerta.\\
+
+Otros dispositivos que permiten ampliar la seguridad son los sensores de movimiento. Estos sensores están de guardia cuando no está en casa. Pueden avisar la existencia de movimiento dentro de su casa. Los sensores de movimiento se convierten en un par de ojos extra para los dueños de casa, alertando de actividad no deseada en su casa, o si un niño entra en una zona de acceso restringido en el hogar o con necesidad de supervisión, tales como un botiquín de primeros auxilios o una piscina. Los sensores de movimiento también se pueden conectar a vídeo, por lo que no sólo se puede conseguir una notificación de que un sensor se ha disparado, sino que también el sensor puede activar la grabación de vídeo para capturar imágenes de la intrusión.\cite{ibmiothogar}\\
+
+Los sensores de movimiento también son excelentes para ayudar a ahorrar energía. Estos sensores pueden estar conectados a la iluminación o el termostato para ayudar a controlar el consumo de energía en una habitación sobre la base de la ocupación de la sala. Por ejemplo, apagar las luces si no hay nadie en la habitación o ajustar a una temperatura eficiente para ahorrar la energía cuando la habitación está desocupada. Con un termostato inteligente no solo se puede mantener las habitaciones frescas, sino que también va a ayudar a ahorrar dinero mediante el control de la temperatura y la humedad dentro su hogar. Un termostato inteligente puede ajustar la temperatura en función de su comportamiento y el uso de la sala. Los mejores termostatos ajustan la temperatura en una sala, teniendo en cuenta aquella que considera ideal cuando se está en la habitación y puede por defecto entrar a un modo de ahorro de energía cuando no hay nadie en la habitación. La aplicación de la tecnología cognitiva de estos sensores está allanando el camino para una casa que piensa y conoce sus preferencias.
+
+\subsubsection{Tecnología Vestible}
+La tecnologías vestible son una de las tendencias que mas repercusiones ha tenido en el campo del Internet de las Cosas y una de las mas tempranas en adopción. Es un dominio muy grande que consiste en muchos dispositivos, que abarcan el ejercicio, la salud y el entretenimiento. Los prerequisitos primarios para la tecnología IoT vestible son que los sensores o dispositivos son altamente eficientes en consumo energético, potencia baja y de tamaño pequeño.\cite{ibmappsiot}\\
+
+Los primeros dispositivos de tecnologías vestibles, han sido las pulseras cuantificadoras. Estas permiten recolectar información sobre nuestras rutinas de ejercicio (ritmo cardíaco, calorías consumidas, distancia recorrida), hábitos de se sueño,  entre otros indicadores propios del área del cuidado de la salud. Otro dispositivo que también ha evolucionado en este sentido han sido los relojes inteligentes, que agregando la capacidades anteriores, también pueden desplegar en pantalla no solo la hora, sino información de apliaciones de teléfonos inteligentes, notificaciones entrantes, ubicación y también permitir el control de otros dispositivos a través de movimiento o gestos.\\
+
+Otra área de las tecnologías vestibles son aquellas asociadas a la ropa, agregando sensores de movimiento y que capten la temperatura corporal permiten cuantificar información para múltiples apliaciones. En el área deportiva, la ropa puede ayudar seguir los movimientos de los jugadores durante el entrenamiento o el juego ayudando a los entrenadores y a los preparadores físicos a lograr el mejor rendimiento, evitar lesiones y mejorar estrategias deportivas. En la salud estos mismos sensores en la ropa pueden ser utilizados para la medición de constantes vitales en tiempo real de los pacientes. 
+
+\subsubsection{Comercio}
+Para el comercio, el Internet de las cosas representa una oportunidad de optimizar y mejorar el proceso de ventas. Al permitir el monitoreo y automatización de la cadena de suministros se pueden bajar los costos por un mejor uso de materias primas, así como también automatizar el proceso de pedidos en base a la existencia.
+
+A nivel logístico también el Internet de las Cosas representa un avance importante pues ahora permite el rastreo de bienes, el intercambio de información de inventario en tiempo real entre proveedores y minoristas y capacidades de entrega automatizadas\cite{ibmappsiot} agregando componentes de seguridad y auditorias en el servicio. 
+
+\subsubsection{Ciudad Inteligente}
+Los servicios de las ciudades son el campo perfecto de aplicación de muchas de las tecnologías mas innovadoras del Internet de las Cosas. Las ciudades compiten por los residentes, inversores, turistas, e incluso la financiación del gobierno central. Para que las ciudades sigan siendo relevantes, tienen que ser más inteligentes y más conectados. El IoT está ayudando a las ciudades más grandes del mundo para hacer esto, a gran escala, y a un ritmo fenomenal.\cite{ibmiotciudad} La gestión de recursos críticos como el suministro de agua, electricidad y gas, mejorar el trafico sugiriendo rutas alternas para el transporte publico y privado, las medición del a contaminación son algunos de los campos donde dispositivos pueden ayudar a mejorar la calidad de vida de los ciudadanos que  hacen vida en la ciudad.\\ 
+
+Para lograr un adecuado uso de los recursos, cada vez mas encontraremos que las compañías de servicios contaran con redes inteligentes de medidores que puedan dar información del consumo y el mantenimiento necesario en la infraestructuras que permiten la distribución del mismo en la ciudad, pudiendo direccionamiento automaticamente los mismos donde mas se requieren. A nivel ambiental un sistema de recolección de desperdicios, reciclaje y tratamiento de aguas residuales, en conjunto de una red de sensores que midan a calidad de agua y del aire garantizamos un espacio ecologicamente agradable, ademas de ayudar al gestionar de mejor manera la recolección de residuos y evitando su desbordamiento.\\
+
+Del punto de vista de seguridad encontraremos un gran conjunto de cámaras de circuito cerrado, de micrófonos ambientales, junto con los sistemas de análisis permitirán crear mejores planes de patrullaje inteligente para evitar el crimen.\\
+
+ Los estudios han demostrado que los sistemas de estacionamiento inteligentes pueden reducir la congestión de estacionamiento pico hasta en un 22\%, y pueden reducir el volumen total de tráfico en un 8\%. Con otras tecnologías, los gobiernos locales podrían utilizar dispositivos para recopilar datos en tiempo real para medir el volumen de tráfico, la velocidad y otros parámetros. Esta información podría ser utilizada para mejorar el diseño de políticas y planificación de la ciudad.\cite{ibmiotciudad}
+
+\subsubsection{Medicina y Cuidado de la Salud}
+La supervisión inteligente de signos vitales ayuda a evitar en los pacientes infecciones, el tratamiento temprano de condiciones médicas como diabetes, cánceres, insuficiencias cardíacas, entre otras.\cite{ibmappsiot} Estos dispositivos también nos ayudaran a llevar un historial medico y clínico mas detallado con la información de los sensores de los dispositivos de las tecnologías vestibles o de prótesis.\\
+
+También podemos ver un avance en la medición de la efectividad de tratamientos médicos y en tiempo real a su vez de la tendencia cada vez mayor a tratamientos personalizados. Ademas la conectividad del sistema de atención de la salud a través de la Internet de las cosas, hace hincapié en las necesidades del paciente, es decir, los tratamientos proactivos, precisión mejorada cuando se trata de diagnóstico, la intervención oportuna por parte de los médicos y los resultados del tratamiento mejoradas como resultado responsables de la atención que está muy de confianza entre los pacientes.\cite{ibmiotmedicina}
+
+La recopilación precisa de los datos, flujos de trabajo automatizados combinados con toma de decisiones apoyados por los datos son una excelente manera de reducir las perdida de recursos, lo que reduce los costes del sistema y lo más importante la minimización de errores. 
+
+
+\subsubsection{Agricultura}
+La calidad de los productos, mayor productividad de los cultivos, conservación de recursos y el control de costo, son sólo algunas de las formas en que Internet de las Cosas promete transformar la agricultura y producción de alimentos en el futuro. Ayudando a la productividad del cultivo aumento mediante la gestión y el control de dichas actividades\cite{ibmiotagricultura} las siguientes maneras:
+\begin{itemize}
+\item Gestión del suministro del agua: El IoT tiene el potencial para ahorrar 50 mil millones de galones de agua dulce en un año. El suministro adecuado de agua es esencial para la agricultura; cultivos pueden ser dañados por cualquiera de exceso de agua o escasez. El IoT en el área agrícola, integrado con Servicios de Mapeo Web (WMS por sus siglas en ingles) y el Servicio de Observación de Sensores (SOS) ofrece una solución para la gestión de las necesidades de agua para el riego o abastecimiento de cultivo. También se puede analizar inteligentemente las necesidades de agua de los cultivos y utiliza la cantidad disponible de suministro de agua para reducir la perdida innecesaria.
+\item Agricultura de Precisión: La exactitud la predicción del tiempo y otras entradas de datos dinámicos pueden afecta a la productividad de los cultivos en gran medida. Cuanto mayor sea el nivel de precisión, menores son las posibilidades de los cultivos se dañe; por lo tanto, las previsiones meteorológicas más precisas pueden dar lugar a mayores niveles de rentabilidad y productividad. Se garantiza una comunicación precisa y eficaz a los agricultores de datos en tiempo real relacionados con los procesos agrícolas dinámicos (como las previsiones meteorológicas, la siembra, la cosecha, etc), las previsiones meteorológicas, la calidad del suelo, y la disponibilidad y costo de mano de obra.
+\item Gestión y Control Integrada de Plagas: El trabajo de un agricultor a menudo es destruido por las plagas, causando pérdidas económicas significativas. Para evitar este tipo de situaciones, el Internet de las Cosas puede ser parte de un sistema para monitorear y analizar los parámetros ambientales y crecimiento de las plantas. También hay datos disponibles de los sensores de control de plagas que son capaces de predecir el comportamiento de las mismas. 
+\item La administración del ganado: Apoyando la salud del ganado fortificado con herramientas de monitoreo como etiquetas de oreja para ganado vacuno, capaces de detectar algunas enfermedades. Si se detecta una enfermedad, se envía una alerta para que el animal se puede separar de la manada, la prevención de la propagación de la enfermedad.
+\end{itemize}
+\subsubsection{Transporte}
+La congestión, impulsado principalmente por los conductores y dentro y en los alrededores de las ciudades, es un gran problema económico costando los EE.UU 160 mil millones de dolares por año según investigadores de la Universidad de Texas A \& M. Este es un problema mundial, que afecta a menudo a las ciudades en crecimiento en que la mayoría de los casos la infraestructura no puede seguir el ritmo de la urbanización. La urbanización misma es a menudo citada como la causa raíz de estos problemas. Según el Fondo para la Población de las Naciones Unidas, más de la mitad de la población mundial vive en pueblos y ciudades y en 2030 esta cifra aumentará a alrededor de 5 mil millones.\cite{ibmiottransporte2}\\
+
+Una manera en que se vera afectado el trafico es gracias al uso de los vehículo conectado y ya es considerado un catalizador para el cambio. Todavía no se han convertido en el elemento básico en la vida de los consumidores, pero los nuevos servicios conectados que nacen todos los días harán mas atractivo el uso de estas tecnologías.\\
+
+Los automóviles tendrán se diagnosticarán a sí mismos y saber cuando necesitan reparaciones y actualizaciones. También se adaptaran a nuestros hábitos de conducción, determinando cómo el conductor se siente  y la profundidad de su habilidad general, de modo que puedan ajustarse para mantener a sus ocupantes y más seguros para conducir de manera más eficiente.\cite{ibmiottransporte1}\\
+
+Para muchos habitantes de las ciudades, los sistemas ferroviarios de los centro urbano son el principal medio de transporte. Los sistemas de metro dan forma a la estructura misma de las propias ciudades. Mantener un funcionamiento fluido es particularmente difícil para algunos de los sistemas de transporte más antiguos, algunos de los cuales datan de hace cientos de años. El metro de Londres, por ejemplo, se remonta a 1863 y es el sistema de ferrocarril subterráneo más antiguo del mundo. Pero de ninguna manera es anticuado, todo lo contrario. El metro de Londres está utilizando dispositivos IoT para transformar la forma en que opera. El sistema obtiene información en tiempo real de los trenes y estaciones que permite la programación eficiente y el mantenimiento proactivo de la infraestructura. Todos los activos son administrados en un sistema centralizado, incluyendo los trenes, flotas, pistas, señales e incluso instalaciones. Esta consolidación de la gestión de activos a mejorar el tiempo de actividad de tren, estaciones  funcionando sin problemas y mejorando la satisfacción de los pasajeros.
+
+\subsubsection{Industria}
+La industria 4.0 tiene que ver con el aumento de la conectividad de los componentes cada vez más pequeños. Utiliza los datos recogidos por las cosas físicas, ya sea incorporados en productos, o en componentes dentro de una máquina en la línea de producción, para impactar cómo estas cosas mismas se fabrican. Cuanta más información que se puede obtener por estos objetos, más eficaz el proceso de fabricación puede llegar a ser.\\
+
+La idea es que se crea un bucle de retroalimentación entre las cosas físicas y el mundo digital. Las cosas mismas nos pueden decir cómo están siendo utilizados, o cuando están en necesidad de reparación, dando los fabricantes de información que puede ayudar a optimizar todas las etapas del proceso de producción, desde el suministro, el desarrollo y la creación, ahorrando tiempo y dinero.\cite{ibmiotindustria}\\
+
+El aprovechamiento de la información de ventas al por menor puede dar en tiempo real información sobre qué productos o componentes de productos se venden mejor. Si un articulo posee se vende con características adicionales opcionales, podemos profundizar en los datos disponibles para saber qué características son las más populares. Sabiendo cuales características son las que están produciendo mayor nivel de satisfacción en el consumidor en la actualidad se puede preparar la producción para anticipar la demanda en el producto nuevo.\\
+
+Las cadenas de bloque (mejor conocidas por el anglicismo Blockchain), serán claramente una tecnología fundamental para el seguimiento de piezas y procesos a través de la cadena de suministro y la vida útil de artefactos y esto es gracias a la inclusión de sensores y dispositivos IoT que permiten monitorear continuamente el estado actual de la cadena. 
+
+\subsection{Interoperatibilidad entre infraestructuras y dispositivos}
+En el Internet, la interoperabilidad es el valor más básico. El primer requisito de conectividad a Internet es que los sistemas "conectados" puedan "hablar el mismo lenguaje" de protocolos y codificaciones.Los denominados "jardines amurallados", en los que se permite a los usuarios interoperar sólo con un subconjunto establecido de sitios y servicios, pueden disminuir sustancialmente los beneficios sociales, políticos y económicos del acceso a Internet en su totalidad.\cite{iotInternetSociety}\\
+
+En un entorno completamente interoperable, cualquier dispositivo IoT podría conectarse a cualquier otro dispositivo o sistema e intercambiar información según lo desee. En la practica, la interoperabilidad es más compleja. La interoperabilidad entre dispositivos IoT y sistemas ocurre en grados variables en diferentes capas dentro de la pila de protocolos de comunicaciones entre los dispositivos. Además, la plena interoperabilidad entre todos los aspectos de un producto técnico no siempre es factible, necesaria o deseable. La estandarización y adopción de protocolos que especifican estos detalles de comunicación, incluyendo donde es óptimo tener estándares, están en el corazón de la discusión de interoperabilidad para IoT.\\
+
+Más allá de los aspectos técnicos, la interoperabilidad tiene una influencia significativa en el impacto económico potencial de IoT. La interoperabilidad de dispositivos bien funcionados y bien definidos puede fomentar la innovación y proporcionar eficiencias a los fabricantes de dispositivos IoT, aumentando el valor económico general del mercado. Además, la aplicación de las normas existentes y el desarrollo de nuevos estándares abiertos, cuando sea necesario, ayudan a reducir las barreras de entrada, facilitan nuevos modelos de negocio y generan economías de escala.\\
+
+Además, la interoperabilidad es fundamentalmente valiosa desde la perspectiva tanto del usuario individual como del usuario organizativo de estos dispositivos. Facilita la posibilidad de elegir dispositivos con las mejores características al mejor precio e integrarlos para que trabajen juntos. Los compradores pueden ser reacios a comprar productos y servicios IoT si hay inflexibilidad en la integración, alta complejidad de la propiedad, preocupación por el bloqueo del proveedor o temor a la obsolescencia debido al cambio de los estándares.\cite{iotInternetSociety}
+
+
+\subsubsection{Ecosistemas propietarios y elección del consumidor}
+Algunos fabricantes de dispositivos ven una ventaja en el mercado de crear un ecosistema propietario de productos IoT compatibles, a veces denominados "jardines amurallados", que limitan la interoperabilidad sólo a aquellos dispositivos y componentes dentro de la línea de productos de la marca.Los partidarios de la interoperabilidad ven estas prácticas como un impedimento para la elección de los usuarios, ya que impide que los usuarios cambien a productos alternativos. También ven esta práctica como una barrera para la innovación y la competencia porque limita la capacidad de los competidores para crear nuevos productos basados en la infraestructura fundamental del ecosistema. Sin embargo, algunos fabricantes de dispositivos ven un enfoque de ecosistema cerrado como un beneficio para los usuarios al proporcionar un protocolo que se puede adaptar más rápidamente y fácilmente cuando las demandas técnicas o del mercado requieren un cambio.\\
+
+Las consideraciones de interoperabilidad también se extienden a los datos recogidos y procesados por los servicios de IoT. Uno de los principales atractivos de los dispositivos conectados es la capacidad de transmitir y recibir datos a los servicios en la nube, que a su vez proporcionan información valiosa o servicios basados en esos datos. Si bien esto es extremadamente útil, también puede presentar desafíos para un usuario que quiere pasar a un servicio competidor. Incluso si el acceso a los datos generados por los dispositivos se pone a disposición de los usuarios, la obtención de los datos será inútil si los datos están en un formato propietario\cite{iotInternetSociety}. Sólo si los datos de origen están disponibles libremente para el usuario de origen, en un formato estándar abierto, los usuarios tendrán libertad para trasladarse a otro proveedor de servicios o realizar análisis por sí mismos.
+
+\subsubsection{Restricciones técnicas y de costos}
+A medida que los fabricantes desarrollan dispositivos IoT, existen restricciones técnicas inherentes, tiempo a mercado y costos que influyen en la interoperabilidad y el diseño del dispositivo.A corto plazo, puede resultar más costoso diseñar características de interoperabilidad en un producto y comprobar si cumple con una especificación de estándares. En algunos contextos, el camino más barato al mercado puede ser el uso de protocolos y sistemas propietarios. Sin embargo, esto debe compararse con las ganancias del ciclo de vida del producto a largo plazo que ofrece la interoperabilidad.
+
+\subsubsection{Riesgo programado}
+En un mercado globalmente competitivo, a menudo hay una ventaja de primer plano para llevar un producto al mercado rápidamente y establecer cuota de mercado, y esto ciertamente se aplica a los fabricantes de dispositivos IoT. Se plantea un problema para la interoperabilidad del dispositivo IOT cuando el diseño de producto del fabricante del dispositivo supera la disponibilidad de los estándares de interoperabilidad. 
+
+\subsubsection{Riesgo técnico}
+Cuando un fabricante o usuario de un dispositivo IOT está planificando el desarrollo de un producto, debe evaluar los riesgos de diseño técnico de los protocolos en el proceso de desarrollo. La incorporación de estándares existentes y probados en diseños de productos o sistemas puede representar un menor riesgo técnico en comparación con el desarrollo y uso de protocolos propietarios. El uso de estándares genéricos, abiertos y ampliamente disponibles puede traer otros beneficios, como el acceso a grupos más grandes de talento técnico, software desarrollado y costos de desarrollo más baratos. 
+
+\subsubsection{funcionamiento en los dispositivos}
+La falta de normas y buenas prácticas documentadas tienen un impacto mayor que limitar el potencial de los dispositivos IoT. De manera pasiva, la ausencia de estos estándares puede permitir el mal comportamiento de los dispositivos IoT. En otras palabras, sin estándares para guiar la manufactura los desarrolladores de estos dispositivos a veces diseñan productos que operan de manera perjudicial en Internet sin tener mucho en cuenta su impacto.
+
+\subsubsection{Sistemas heredados}  
+La normalización de la interoperabilidad es un reto para los nuevos dispositivos IoT que necesitan interactuar con los sistemas ya implantados y en funcionamiento. Esto es relevante para muchos entornos específicos de la industria y aplicaciones específicas. Los ingenieros que desarrollan dispositivos IoT se enfrentan a los inconvenientes del diseño para mantener la compatibilidad con los sistemas heredados, al mismo tiempo que tratan de lograr una mayor interoperabilidad con otros dispositivos mediante el uso de estándares
+
+\subsubsection{Configuración}
+Los usuarios se enfrentarán a mayores desafíos en la gestión de un mayor número de dispositivos IoT. Uno de estos desafíos es la necesidad de modificar rápida y fácilmente los ajustes de configuración de muchos dispositivos IoT en una red. Cuando se enfrenta a la perspectiva desalentadora de configurar cientos de dispositivos individuales, será esencial disponer de herramientas de configuración, métodos e interfaces para la tarea.
+
+\subsubsection{Proliferación de esfuerzos por estándares}
+Muchas nuevas coaliciones industriales han surgido junto con las tradicionales Organizaciones de Desarrollo de Normas para aumentar los esfuerzos para evaluar, desarrollar, modificar o armonizar las normas y protocolos relacionados con la IoT. El tiempo y la inversión requeridos por la industria y otras partes interesadas para participar en la amplia gama de esfuerzos de estandarización probablemente será costoso. Además, es probable que haya superposición e incluso estrategias de estandarización contradictorias entre algunos de los esfuerzos. Además de aumentar los costos de desarrollo de estándares, la ausencia de coordinación entre esfuerzos podría producir protocolos en conflicto, retrasar la implementación del producto y llevar a la fragmentación a través de los productos y servicios verticales de la industria.
+
+\subsection{Protocolos Utilizados}
+Para obtener el mayor potencial del Internet de las Cosas deben existir acuerdos en la manera en que estos deben funcionar y poder comunicarse. Varias ``cosas" siempre han estado en Internet, y las computadoras de propósito general, centros de datos y hogares suelen ser capaces de usar los protocolos de Internet como se han definido para ellos. Sin embargo, hay un valor considerable en la extensión de Internet a dispositivos más restringidos que a menudo necesitan versiones optimizadas o uso especial de estos protocolos\cite{iotInternetSociety2}.\\
+
+Siguiendo los modelos de comunicación sugeridos para tratar con dispositivos IoT en el RFC-7452\cite{rfc7452}, para el correcto diseño o uso de un protocolo, se debe tener en cuenta en que escenario y datos podrán transmitirse. En general para el Internet de las Cosas los dispositivos deben comunicarse entre sí (Dispositivo a Dispositivo o D2D). Los datos del dispositivo a continuación, deben ser recogidos y enviados a la infraestructura de servidores (ya sea a través del modelo Dispositivo a la Nube o D2C o través del modelo Dispositivo a Puerta de enlace o D2G). Esa infraestructura de servidores también puede compartir los datos del dispositivo (Modelo de Intercambio de datos en Back-End), posiblemente proporcionándolos a otros dispositivos, a los programas de análisis, o para las personas.\cite{iotprotocols}\\
+
+A continuación se presentan algunos de los protocolos mas importantes empleados por los dispositivos del Internet de las Cosas.
+
+\subsubsection{Protocolo HTTP}
+El protocolo de transferencia de hipertexto o mejor conocido como HTTP, es un protocolo de la capa de aplicación para la trasmisión de documentos hipermedia, como HTML. Fue diseñado para la comunicación entre los navegadores y servidores web, aunque puede ser utilizado para otros propósitos también. Sigue el patrón modelo-vista-controlador, en el que se establece una conexión, realizando una petición a un servidor y espera una respuesta del mismo. Se trata de un protocolo sin estado, lo que significa que el servidor no guarda ningún dato (estado) entre dos peticiones. Aunque la mayoría de los casos se basa en una conexión del tipo TCP /IP, pude usarse con cualquier otro protocolo del nivel de la capa de transporte orientado a conexión.\cite{mozillahttp}
+
+Las principales características clave del protocolo son las siguiente:
+\begin{itemize}
+\item Sencillez: HTTP esta pensado y desarrollado para ser leído y fácilmente interpretado por las personas, haciendo de esta manera más fácil la depuración de errores, y reduciendo la curva de aprendizaje para las personan que empieza a trabajar con él.
+\item Extensible: Presentadas en la versión HTTP/1.0, las cabeceras de HTTP, han hecho que este protocolo sea fácil de ampliar y de experimentar con él. Funcionalidades nuevas pueden desarrollarse, sin más que un cliente y su servidor, comprendan la misma semántica sobre las cabeceras de HTTP.
+\item Basado en sesiones, sin estados: HTTP es un protocolo sin estado, es decir, no guarda ningún dato entre dos peticiones en la misma sesión. Esto plante la problemática, en casó de que los usuarios requieran interactuar con determinadas páginas Web, de forma ordenada y coherente. Pero mientras HTTP ciertamente es un protocolo sin estado, el uso de HTTP cookies, si permite guardar datos con respecto a la sesión de comunicación. Usando la capacidad de ampliación del protocolo HTTP, las cookies permiten crear un contexto común para cada sesión de comunicación.
+\item Orientado a Conexión: Una conexión se gestiona al nivel de la capa de trasporte, y por tanto queda fuera del alcance del protocolo HTTP. Aún con este factor, HTTP no necesita que el protocolo que lo sustenta mantenga una conexión continua entre los participantes en la comunicación, solamente necesita que sea un protocolo fiable, o que no pierda mensajes (como mínimo, en todo caso, un protocolo que sea capaz de detectar que se ha pedido un mensaje y reporte un error).
+\end{itemize}
+
+HTTP es un protocolo que funciona en dos fases fundamentales, una fase de petición y una fase de respuesta. Esto se hace de la siguiente manera:
+
+\begin{itemize}
+\item En la fase de petición:
+\begin{enumerate}
+\item Se abre una conexión: Se utiliza un protocolo de conexión, generalmente TCP, que se usará para hacer una o una serie de peticiones y recibir una respuesta. El cliente puede abrir una conexión nueva, reusar una existente, o abrir varias a la vez hacia el servidor.
+\item Se hace una petición HTTP:  Los mensajes HTTP (previos a HTTP/2) son legibles en texto plano. A partir de la versión del protocolo HTTP/2, los mensajes se encapsulan en franjas, haciendo que no sean directamente interpretables, aunque el principio de operación es el mismo.
+\end{enumerate}
+\item En la fase de respuesta:
+\begin{enumerate}
+\item Se recibe y lee la respuesta enviada por el servidor.
+\item Se cierra o recicla la conexión para futuras peticiones. 
+\end{enumerate}
+\end{itemize}
+
+Existen dos tipos de mensajes HTTP: peticiones y respuestas, cada uno sigue su propio formato.
+
+\begin{itemize}
+\item Petición HTTP: Consta de un método, que generalmente un verbo como GET o POST que define la operación que el cliente desea realizar, la dirección del recurso pedido en formato de URL, la versión del protocolo y el cuerpo del mensaje. Opcionalmente puede llevar cabeceras que pueden aportar mas información. 
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.625\textwidth]{Figuras/HTTP_Request.png}
+\caption{\label{fig:httprequest}Formato de un mensaje de petición HTTP}
+\vspace*{-15pt}
+\end{figure}
+
+\item Respuesta HTTP: Formados por los campos de versión del protocolo, el código del estado indicando si la petición fue exitosa o no y el porque, una descripción del estado, cabeceras HTTP y por ultimo y dependiendo de lo requerido, un recurso.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.5\textwidth]{Figuras/HTTP_Response.png}
+\caption{\label{fig:httpresponse}Formato de un mensaje de respuesta HTTP}
+\vspace*{-15pt}
+\end{figure}
+
+\end{itemize}
+
+\subsubsection{Protocolo CoAP}
+El protocolo CoAP es una iniciativa de la Internet Engineering Task Force (IETF) para el creciente aumento de dispositivos de Internet de las Cosas. CoAP (siglas de Constrained Application Protocol) es un protocolo a nivel de capa de aplicación, que provee un modelo de solicitud/respuesta uno a uno con capacidad para el envío multicast (aun en etapa de estandarización) y nace del RFC 7252\cite{rfc7252}.\\
+
+Este Protocolo esta pensado para el uso de dispositivos de baja potencia, a través de un modelo simple, con una cabecera pequeña. Posee la versatilidad de trabajar junto con el protocolo HTTP y con APIs REST. Las características principales del protocolo son:
+\begin{description}
+\item Soporte nativo para UDP: CoAP puede utilizar UDP en aplicaciones donde la información puede mostrar pocos cambios entre los paquetes emitidos. Esto también ayuda a que sea menor el consumo que posee el dispositivo al no tener que retransmitir los paquetes y ademas genera menos overhead dentro de la conexión.
+\item Soporte para envío de paquetes multicast: CoAP trabaja con un modelo dispositivo a dispositivo, sin embargo también permite el envío multicast de paquetes.  Esta característica aun sigue en desarrollo y se apoya en el uso de IPv6. Es importante destacar que el envío de paquetes multicast puede repercutir de manera negativa en el consumo energetico de los dispositivos.
+\item Seguridad: CoAP utiliza el protocolo DTLS para proporcionar seguridad sobre la capa de transporte, independientemente si se usa TCP o UDP.
+\item Recursos y Servicios independientes: CoAP también hace uso de URIs para la interacción entre los nodos de la red. Esto permite un alto grado de autonomía en los paquetes enviados al dispositivo. Las URI pueden definirse de forma que un recurso o servicio represente un sensor o un actuador y como tal, adaptar el envío y recepción de paquetes de forma que se haga un consumo eficiente tanto de la energía utilizada en el proceso como en la comunicación.
+\item Comunicación asíncrona: Los paquetes en el protocolo son enviados bajo un esquema de petición respuesta en el protocolo. Sin embargo CoAP también permite un mecanismo simplificado de ``observación" similar al paradigma de publicación-suscripción de MQTT que permite a los nodos para observar otros sin participar activamente en la comunicación.
+\end{description}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:coapheader}Formato e mensaje en CoAP}
+\vspace*{-10pt}
+\end{figure}
+
+CoAP también presenta una serie importante de retos para su adopción masiva. El principal reto es que CoAP es un estándar reciente y aun en evolución, que como tal debe pelear con otras alternativas ya establecidas como MQTT por los nichos de mercado. También esta evolución continua representa una dificultad a nivel de interoperabilidad, sobre todo, al momento de trabajar con sistemas ya implantados. Por otro lado, otro punto débil de CoAP es la fiabilidad de la comunicación, pues provee de una manera muy simple de confirmación o no de los paquetes, quienes solo reciben acuses de recibo, pero sin que este confirme que el contenido este correcto o no este corrupto.\cite{iotprocolslinkedin}\\
+
+\subsubsection{Protocolo MQTT}
+MQTT son las siglas de Message Queue Telemetry Transport. Como su nombre indica, su propósito principal es la telemetría, o el monitoreo remoto. Su objetivo es recopilar datos de muchos dispositivos y transportarlos a la infraestructura de se servicios en red. Se dirige a grandes redes de pequeños dispositivos que necesitan ser monitoreados o controlados desde la nube.\cite{iotprotocols}\\
+
+IBM creo el protocolo MQTT para poder establecer comunicación vía satélite con sensores en campos petroleros. Fue diseñado para que las comunicaciones a través de este protocolo fuesen confiables y utilizando la menor cantidad de energía posible. MQTT utiliza un modelo de publicación-suscripción y requiere un corredor MQTT central (Broker) para administrar y enrutar mensajes entre los nodos de una red MQTT. Utiliza TCP en la capa transporte, que se caracteriza por ser confiable, ordenado y con comprobación de errores.\cite{iotprocolslinkedin}\\
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:mqttprotocol}Diagrama de funcionamiento del protocolo MQTT}
+\vspace*{-10pt}
+\end{figure}
+
+El protocolo MQTT tiene como fortalezas:
+\begin{itemize}
+\item Modelo de publicación-suscripción: El modelo de publicación-suscripción es un modelo que no tiene problemas al escalar la cantidad de nodos en la red y ademas hace hace de un uso eficiente de la energía. Los Brokers y los nodos publican información y otros se suscriben según el contenido, el tipo o el tema del mensaje. (Estos son términos estándar de MQTT.) Generalmente, el Broker se suscribe a todos los mensajes y luego administra el flujo de información a sus nodos.
+\item Seguridad: Al utilizar TCP como protocolo en la capa de transporte, Los paquetes MQTT no están encriptados por defecto. Pero puede utilizar la seguridad de Internet TLS/SSL. TLS es un método muy seguro para cifrar el tráfico, pero también es un recurso intensivo para clientes ligeros debido a su apretón de manos requerido y el aumento del overhead de los paquetes. Para las redes donde la energía es una prioridad muy alta y la seguridad mucho menos, cifrar sólo la carga útil del paquete puede ser suficiente.
+\item Soporte para Calidad de Servicio (QoS): En MQTT, los niveles QoS 0, 1 y 2 describen niveles crecientes de entrega garantizada de mensajes. EL nivel 0 no repite paquetes, es decir, es un nivel de ``apunta y dispara". El nivel 1 intenta garantizar que un mensaje sea recibido al menos una vez por el destinatario previsto. Una vez que un mensaje publicado es recibido y comprendido por el destinatario deseado, reconoce el mensaje con un mensaje de acuse de recibo (PUBACK) dirigido al nodo de publicación. Por ultimo el nivel 2 intenta garantizar que el mensaje sea recibido y descodificado por el destinatario deseado. Este es el nivel de QoS MQTT más seguro y confiable. 
+\item Testamento y ultima voluntad (LWT): MQTT proporciona un mensaje de ``último testamento" que se puede almacenar en el Broker MQTT en caso de que un nodo se desconecte inesperadamente de la red. Este LWT conserva el estado y propósito del nodo, incluyendo los tipos de comandos que publicó y sus suscripciones. Si el nodo desaparece, el intermediario notifica a todos los suscriptores del LWT del nodo. Y si el nodo vuelve, el corredor lo notifica de su estado anterior. Esta característica acomoda redes con alto porcentaje o probabilidades de  pérdidas.
+\item Suscripciones flexibles de temas: Un nodo MQTT puede suscribirse a todos los mensajes dentro de una funcionalidad determinada. Por ejemplo, en un cocina un nodo horno puede suscribirse a todos los mensajes de ``cocina/horno/+", con el ``+" como comodín. Esto permite una cantidad mínima de código. Hay otros comodines MQTT igualmente útiles para reducir la cantidad del código utilizado y por lo tanto el tamaño y el coste de la memoria.
+\end{itemize}
+
+Por otro lado MQTT tiene tres desventajas evidentes:
+\begin{itemize}
+\item El Broker: Como intermediario central puede ser un inconveniente para los sistemas IoT distribuidos. En entornos donde la existe poca presencia de sensores y/o actuadores o donde no crece la cantidad de los dispositivos, la presencia de un Broker general latencia dentro de la red. Por otro lado el Broker puede convertirse en un único punto de fallo para la red completa.
+\item El uso de TCP: TCP fue diseñado originalmente para dispositivos con más memoria y recursos de procesamiento que los que pueden estar disponibles en una red de dispositivos IoT. Por ejemplo, el protocolo TCP requiere que las conexiones se establezcan en un proceso de apretón de manos de varios pasos antes de intercambiar cualquier mensaje. Esto aumenta los tiempos de activación y de comunicación y reduce la duración de la batería a largo plazo.
+\item Retrasos en la transmisión: Una vez más, el uso de TCP sin persistencia de sesión puede requerir un tiempo de transmisión incremental para el establecimiento de la conexión. Para nodos con tráfico periódico y repetitivo, esto puede afectar el consumo energetico.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:mqttheader}Formate de mensaje del protocolo MQTT}
+\vspace*{-10pt}
+\end{figure}
+
+\subsubsection{Protocolo XMPP}
+XMPP fue originalmente llamado ``Jabber". Fue desarrollado para mensajería instantánea (IM) para conectar a personas a otras personas a través de mensajes de texto. XMPP significa Protocolo de presencia y mensajería extensible.\cite{iotprotocols} La idea de XMPP comenzó alrededor de 2002 cuando había un número creciente de clientes de mensajería instantánea que no podían hablar entre sí. Necesitabas muchas cuentas y siempre había diferencias de funcionalidad.\cite{xmppabout}\\
+
+En el contexto del IoT, XMPP ofrece una manera fácil de abordar un dispositivo. Esto es especialmente útil si los datos van entre puntos lejanos, en su mayoría no relacionados, al igual que el caso de persona a persona. No está diseñado para ser rápido, de hecho, la mayoría de las implementaciones usan el sondeo o revisan las actualizaciones sólo cuando se solicitan. XMPP utiliza el formato de texto XML como su tipo de dato nativo, haciendo que las comunicaciones de dispositivo a dispositivo sean naturales. Al igual que MQTT, se ejecuta sobre TCP.\\  
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:xmppinteraction}Diagrama de conexión bajo XMPP}
+\vspace*{-10pt}
+\end{figure}
+
+Los XMPP Extension Protocols añaden funcionalidades al protocolo y lo hacen óptimo para su uso en el desarrollo de IoT. Las ventajas de XMPP son las siguientes:
+\begin{itemize}
+\item  Esquemas de comunicación flexibles: XMPP provee de un estándar de sockets y streams a través de HTTP síncrono (protocolo BOSH) ambos bidireccionales. También cuenta con un a extensión que comprime los XML de forma que estos sean mas eficientes durante el envío. Otra característica de XMPP es que da soporte a varios paradigma de comunicación como el petición-respuesta, publicación -suscripción o el de mensajería asíncrono.
+\item Autonomía: Los dispositivos IoT en general que tienen recursos limitados, tanto en procesamiento, memoria y consumo energetico. El protocolo provee extensiones para delegar estas tareas en aquellos dispositivos que poseen mejores características para ello haciendo labores de servidor (XMPP Server) el cual decidirá qué dispositivos pueden comunicarse entre sí, qué dispositivos pueden leer qué tipo de datos de otro dispositivo y qué dispositivos pueden controlar otro dispositivo y qué pueden hacer.
+\item Escalabilidad: XMPP proporciona "Identidades globales", que ayuda a identificar un número ilimitado de dispositivos por sus direcciones XMPP únicas. XMPP utiliza direcciones únicas a nivel mundial, basadas en el Sistema de nombres de dominio, para enrutar y entregar mensajes a través de la red. Todas las entidades XMPP son direccionables en la red, especialmente clientes y servidores, pero también varios servicios adicionales a los que pueden acceder clientes y servidores.
+\item Interoperatibilidad: El protocolo XMPP tiene un gran número de implementaciones de cliente, servidores y librerías que se distribuyen como software libre y de código abierto. XMPP también proporciona un conjunto de extensiones para promover la interoperabilidad entre dispositivos IoT, la realización de lecturas de sensores, el control de actuadores, federación de servicios.
+\item Modularidad: XMPP consiste en diferentes componentes y módulos que los desarrolladores pueden activar durante el tiempo de compilación en función de los escenarios específicos. Adicionalmente, el protocolo se puede extender a través del uso de los XEP y que implementen características novedosas o necesarias para la correcta comunicación de la red.
+\item Seguridad: El protocolo también proporciona una base sólida y flexible para las funciones de seguridad. XMPP facilita la administración de identidades, la autenticación, la autorización, la OTR (Off-the-Record Messaging) y el cifrado, incluido el cifrado de extremo a extremo.\cite{xmppventajas}Por defecto XMPP usa TLS como seguridad en la capa de transporte y SASL para autenticación.
+\end{itemize}
+
+La principal desventaja que presenta el protocolo XMPP es que produce un alto overhead en la red ademas de un largo proceso de handshake, lo cual causa que en los dispositivos donde se implemente, tengan un consumo energetico mayor al que con otros protocolos. 
+
+\subsubsection{Protocolo AMQP}
+El protocolo de colas de mensajes avanzada (AMQP por sus siglas en ingles) es un protocolo que nace de la necesidad de un protocolo de comunicación que ante todo sea fiable y se enfoca en no perder mensajes utilizando el modelo de publicación-suscripción. Las comunicaciones de los publicadores a los Brokers y de las colas a los suscriptores utilizan TCP, que proporciona una conexión punto a punto estrictamente fiable. Además, los puntos finales deben reconocer la aceptación de cada mensaje. El estándar también describe un modo de transacción opcional con una secuencia de confirmación formal.\cite{iotprotocols}\\
+
+AMQP se utiliza principalmente en mensajería comercial. Normalmente define "dispositivos" como teléfonos móviles que se comunican con centros de datos. En el contexto IoT, AMQP es un protocolo apropiado para el control o funciones de análisis basadas en servidor.\cite{amqpmicrosoft} Entre sus ventajas destaca:
+
+\begin{itemize}
+\item  Eficiente en la comunicación: AMQP es un protocolo orientado a conexión que utiliza una codificación binaria para las instrucciones del protocolo y los mensajes comerciales transferidos sobre él. Incorpora sofisticados esquemas de control de flujo para maximizar la utilización de la red y los componentes conectados. 
+\item Confiable: El protocolo permite intercambiar mensajes con una gama de garantías de fiabilidad y con niveles de QoS, desde el nivel 0 de ``dispara y olvida" y el hasta el nivel 2 con entrega confiable, exactamente una vez reconocida.
+\item Flexibilidad: AMQP es un protocolo flexible que se puede utilizar para soportar diferentes modelos de comunicación, es decir, el mismo protocolo se puede utilizar para las comunicaciones de dispositivo a dispositivo, de dispositivo a puerta de enlace y de intercambio de datos en back-end.
+\end{itemize}
+
+Las desventajas que posee el protocolo AMQP son las mismas que las presentadas por el protocolo XMPP, su consideración de tener comunicaciones fiables y buscando la menor cantidad de perdidas posible lo hacen un protocolo que tiene un alto overhead y consumo energetico que no todos los dispositivos orientados al Internet de las Cosas pueden asumir. 
+
+\subsubsection{DDS}
+El Servicio de Distribución de Datos para sistemas en tiempo real (Denominado de forma abreviada también como DDS) es la especificación para un middleware de tipo publicación-suscripción en sistemas distribuidos. DDS ha sido creado en el año 2011, en respuesta a las necesidades de la industria de estandarizar sistemas centrados en datos.\cite{ddsutpl}\\
+
+DDS implementa un espacio virtual de datos globales donde las aplicaciones pueden compartir información con la simple lectura y escritura de datos u objetos abordados por medio de un nombre definido por la aplicación (Topic) y una clave. Los topics pueden ser definidos en tiempo de ejecución y declarados no sólo mediante el lenguaje de especificación IDL (Lenguaje de Definición de Interfaces), sino también utilizando XML (Lenguaje de Marcas Generalizado) o XSD (Lenguaje de Esquema XML). En la actualidad el protocolo esta extendiéndose sobre la integración de DDS con diferentes tecnologías web, tales como HTTP, clientes SOAP (Protocolo de Acceso de Objeto Simple) o REST (Transferencia de Estado Representacional), así como la definición de un marco de seguridad.DDS cuenta con un control preciso y extenso de los parámetros de calidad de servicio, incluyendo la fiabilidad, ancho de banda, los plazos de entrega, y los límites de recursos.
+
+\begin{itemize}
+\item Centrado en los datos: DDS es exclusivamente centrada en los datos, que es ideal para la Internet de las cosas. El que este centrado en los datos garantiza que todos los mensajes incluyan la información contextual que una aplicación necesita para comprender los datos que recibe.
+\item Espacios Globales de Datos: DDS conceptualmente ve un almacén local de datos llamado "espacio global de datos". Para una aplicación, el espacio global de datos se parece a la memoria nativa a la que se accede a través de una API. Se escribe a lo que parece su almacenamiento loca pero en realidad, DDS envía mensajes para actualizar los almacenes apropiados en nodos remotos. El espacio de datos global es un concepto virtual que es realmente sólo una colección de almacenes locales, así el dispositivo lee de lo que parece una almacén de datos local. En conjunto, los almacenes locales dan a las aplicaciones la ilusión de tener acceso a todo el espacio de datos global. Esto es sólo una abstracción pues no hay un lugar donde viven todos los datos. Cada aplicación almacena locamente sólo lo que necesita y sólo durante el tiempo que lo necesite. DDS se ocupa de los datos en comunicación. Cada aplicación, en casi cualquier lenguaje, que se ejecuta en cualquier sistema, ve memoria local en su formato nativo óptimo. El espacio de datos global comparte datos entre aplicaciones embebidas, móviles y de nube en cualquier transporte, independientemente del lenguaje o sistema, y con una latencia extremadamente baja.
+\item Niveles de QoS: Los datos también pueden compartirse con especificaciones de calidad de servicio (QoS) flexibles, incluyendo fiabilidad, salud del sistema e incluso seguridad. En un sistema real, no todos los puntos finales necesitan cada elemento de su almacén local. DDS es inteligente acerca de enviar lo que necesita. Si los mensajes no siempre alcanzan sus destinos, el protocolo implementa la confiabilidad donde sea necesario. Cuando los sistemas cambian, el protocolo calcula dinámicamente hacia dónde enviar los datos e informa a los participantes de los cambios. Si el tamaño total de los datos es enorme, DDS inteligentemente filtra y envía sólo los datos que cada punto final realmente necesita. Cuando las actualizaciones deben ser rápidas, DDS envía mensajes de multidifusión para actualizar muchas aplicaciones remotas a la vez. A medida que evolucionan los formatos de datos, DDS realiza un seguimiento de las versiones utilizadas por varias partes del sistema y traduce automáticamente. Para aplicaciones de seguridad crítica, DDS controla el acceso, impone rutas de flujo de datos y cifra los datos al vuelo.
+\item Descubrimiento dinámico: DDS proporciona Descubrimiento dinámico de editores y suscriptores. El descubrimiento dinámico va incluso más allá del descubrimiento de puntos finales. DDS descubrirá si el punto final está publicando datos, suscribiéndose a datos o ambos. Descubrirá el tipo de datos que están siendo publicados o suscritos. También descubrirá las características de comunicación ofrecidas por el publicador y las características de comunicaciones solicitadas por el suscriptor. Todos estos atributos se tienen en cuenta durante el descubrimiento dinámico y la coincidencia de participantes de DDS. Los participantes de DDS pueden estar en la misma máquina o en una red: la aplicación utiliza la misma API DDS para las comunicaciones. Dado que no es necesario conocer o configurar direcciones IP, ni tener en cuenta las diferencias en las arquitecturas de máquinas, añadir un participante de comunicación adicional en cualquier sistema operativo o plataforma de hardware se convierte en una tarea fácil.
+\item Arquitectura Escalable:La arquitectura del protocolo DDS está diseñada para ser escalable desde pequeños dispositivos a la nube y para sistemas muy grandes. DDS permite al Internet de las Cosas escalar a miles o millones de participantes, entregando datos a muy alta velocidad, manejando miles de objetos de datos y proporcionando disponibilidad y seguridad en ambos extremos. DDS simplifica el desarrollo de sistemas distribuidos absorbiendo gran parte de la complejidad en una única capa de comunicaciones estándar.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:ddsesqema}Modelo de comunicación de DDS}
+\vspace*{-10pt}
+\end{figure}
+
+La desventaja que presenta el protocolo DDS es que requiere que los dispositivos tengan unas capacidades no tan restringidas de computo y memoria con respecto a otros protocolos pues este se enfoca mas en como evitar la comunicación excesiva de datos repetidos en la red. Estas características de computo y memoria por sobre la comunicación hacen que sea tenga un consumo promedio mayor por dispositivo, por lo que se debe tomar en cuenta para su implementación en una red de sensores actuadores y dispositivos en en general. 
+
+\subsubsection{Protocolos IPv4 e IPv6}
+Internet Protocol o IP es un protocolo de capa de red , no orientado a conexión, con una política de mejor esfuerzo en la entrega de los paquetes y cuya principal tarea es permitir la comunicación bidireccional en la red haciendo uso de direcciones a las cuales se pueden enrutar convenientemente. IP no provee ningún mecanismo para determinar si un paquete alcanza o no su destino y únicamente proporciona seguridad (mediante checksums o sumas de comprobación) de sus cabeceras y no de los datos transmitidos. \\
+
+Este protocolo tiene como pilares fundamentales:
+\begin{itemize}
+\item El direccionamiento: Se refiere a la capacidad de poder asisgnar una direción logica a una interfaz de red y a su ves conocer  la manera en que se divide la red a la que pertenece.  Para el direccionamiento efectivo, el protocolo hace uso de direcciones IP, un sistema de identificación logica y jerarquicamente una interfaz de red.
+\item EL enrutamiento: el enrutamiento permite redistribuir de manera eficiente el trafico de las comunicaciones entre nodos de manera que estos puedan ir de su origen a su destino.
+\end{itemize}
+ 
+El protocolo IP ha ido evolucionando y en la actualidad conviven dos versiones del protocolo, IPv4 establecido en el RFC-791\cite{rfc791} e IPv6 establecida en el RFC-2460\cite{rfc2460}, ambos basados en los mismos principios pero con diferencias en la implementación.\\
+
+IPv4 es la especificación de este protocolo que da soporte actual a la Internet. Las direcciones IP bajo esta versión tienen un tamaño de 32 bits ordenados en 4 octetos separados por punto, con cada octeto pudiendo tomar valores entre 0 y 255. En total el protocolo posee 4.294.967.296, o 2\textsuperscript{32} diferentes direcciones que soporta esta versión. Dicha cantidad de direcciones IP es asignada por la Internet Corporation for Assigned Names and Numbers (ICANN) y son agrupadas según su uso en 5 clases:
+\begin{itemize}
+\item Clase A: Se asigna el primer octeto para identificar la red, reservando los tres últimos octetos (24 bits) para que sean asignados a los hosts, de modo que la cantidad máxima de hosts es 2\textsuperscript{24} - 2 (se excluyen la dirección reservada para broadcast (últimos octetos a 1) y de red (últimos octetos a 0), es decir, 16.777.214 hosts.
+\item Clase B: Se asignan los dos primeros octetos para identificar la red, reservando los dos últimos octetos (16 bits) para que sean asignados a los hosts, de modo que la cantidad máxima de hosts por cada red es 2\textsuperscript{16} - 2, o 65.534 hosts.
+\item Clase C: Se asignan los tres primeros octetos para identificar la red, reservando el último octeto (8 bits) para que sea asignado a los hosts, de modo que la cantidad máxima de hosts por cada red es 2\textsuperscript{8} - 2, o 254 hosts.
+\item Clase D: Utilizado para los multicast, la clase D es diferente de las primeras tres clases. Tiene un primer bit con valor de 1, un segundo bit con valor de 1, un tercer bit con valor de 1 y un cuarto bit con valor de 0 (1110). Los otros 28 bits se utilizan para identificar el grupo de computadoras al que el mensaje del multicast está dirigido. La clase D totaliza 268.435.456 o 2\textsuperscript{28} de las direcciones disponibles.
+\item Clase E: La clase E se utiliza para propósitos experimentales solamente. Como la clase D, es diferente de las primeras tres clases. Tiene los cuatro primeros bits en 1 (1111). La clase E totaliza 268.435.456 o 2\textsuperscript{28} de las direcciones disponibles.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:ipv4header}Formato de mensaje IPv4}
+\vspace*{-10pt}
+\end{figure}
+
+EL problema que presenta IPv4 en la actualidad es que se han agotado las direcciones para ser asignadas. Del rango de direcciones IP privadas posibles para asignar en una subred puede no ser suficiente en la gran mayoría de los casos y las estimaciones por la cantidad de dispositivos de Internet de las Cosas dentro de un ecosistema, mucho menos desde el punto de vista de asignación de direcciones particulares a sensores o a actuadores.\\
+
+IPv6 es la versión mas reciente del protocolo y que esta diseñado para remplazar a la versión 4. Anticipándose a la necesidad de un mayor número de direcciones IP, el IETF creó IPv6 para satisfacer la demanda del creciente número de usuarios y de dispositivos que acceden a Internet.\cite{ipapple} A diferencia de IPv4, las direcciones IP de ésta revisión del protocolo miden 128 bits, es decir que proveen 2\textsuperscript{128} posibles direcciones IP distintas, es decir, 340.282.366.920.938.463.463.374.607.431.768.211.456 direcciones. Junto a esta característica IPv6 también se implementan las siguientes características:
+
+\begin{itemize}
+\item Autoconfiguración de direcciones libres de estado (SLAAV): Los nodos IPv6 pueden configurarse a sí mismos automáticamente cuando son conectados a una red ruteada en IPv6 usando los mensajes de descubrimiento de routers de ICMPv6.
+\item Uso de multicast: Se provee de la habilidad por defecto de enviar un paquete único a destinos múltiples es parte de la especificación base de IPv6 y no como una opción experimental como ocurre en IPv4. Gracias a esto también desaparece la necesidad de direcciones de broadcast, ya que con un multicast a todos cumple la misma tarea.
+\item Seguridad integrada: IPv6 hace uso obligatorio de IPsec, protocolo diseñado para el cifrado y autenticación del protocolo.
+\item Simplificación del ruteado: Se hicieron varias simplificaciones en la cabecera de los paquetes, así como en el proceso de reenvío de paquetes para hacer el procesamiento de los paquetes más simple y por ello más eficiente. No se hace uso de fragmentación ni de chequeo de sumas en las cabeceras, dando la tarea a capas superiores del protocolo. 
+\end{itemize}
+ 
+IPv6 es una pieza fundamental para el desarrollo a mediano y largo plazo de la infraestructura de dispositivos de IoT, pues provee la identificación y la base para la serie de políticas de comunicación entre ellos. Sin embargo se hace necesario una estrategia para establecer la topología y los  prefijos que se usaran en las direcciones para los dispositivos. También es necesaria la adopción de la infraestructura de red necesaria que soporte el salto a IPv6 que poco a poco se hace mas común.
+
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/logo.png}
+\caption{\label{fig:ipv6header}Formato de mensaje IPv6}
+\vspace*{-10pt}
+\end{figure}
+
+\section{Estándares comunes}
+Los protocolos antes observados son parte del conjunto de opciones disponibles pensados para dar solución para entornos de alta cantidad de dispositivos en comunicación, cada uno de ellos con características que están diseñadas para dar una ventaja competitiva en este ámbito.\\ 
+
+Sin embargo la adopción de ese protocolo depende no solo de las ventajas que representa su uso, sino también del apoyo que este tenga de la industria, de las organizaciones certificadoras y de los entes reguladores de forma que estos puedan pasar a una etapa de implementación.\\
+
+En el ámbito de las comunicaciones y la tecnología las organizaciones de certificación, estandarización y regulación mas importantes son:
+\begin{itemize}
+\item La Organización Internacional de Estandarización  (ISO).\cite{ISO}
+\item La Comisión Electrotécnica Internacional (IEC).\cite{IEC}
+\item La Union Internacional de Telecomunicaciones (ITU).\cite{ITU}
+\item La World Wide Web Consortium (W3C).\cite{W3C}
+\item La Internet Engineering Task Force (IETF).\cite{IETF}
+\item La Institute of Electrical and Electronics Engineers (IEEE).\cite{IEEE}
+\item La Organization for the Advancement of Structured Information Standards (OASIS).\cite{OASIS}
+\item La Object Managament Group (OMG).\cite{OMG}
+\end{itemize}
+
+Estas organizaciones y grupos de entes acuerdan la serie e características que aplican para que un dispositivo, artefacto, técnica o proceso cuente con las especificaciones y requerimientos para garantizar calidad y funcionalidad deseados por los entes reguladores.
+
+\subsubsection{Estándar Bluetooth}
+Bluetooth e uno de los primeros estándares de comunicación inalambrica en dispositivos móviles. Desarrollado por la compañía sueca Ericsson estableció un protocolo de comunicación inalambrica en áreas personal, con una tasa de transmisión inicial de 1 Mbps, que luego paso a ser parte del estándar IEEE 802.15.1\cite{ieeebluetooth}. Los dispositivos Bluetooth utilizan señales de radio en la frecuencia de 2.4 GHz para establecer dicha conexión inalambrica.  Con este estándar se busca que los dispositivos puedan:
+\begin{itemize}
+\item Establecer conexiones con poco gasto de energía.
+\item Establecer enlaces por lo general de corta duración.
+\item Otorgar seguridad mediante diversas maneras de cifrado de datos, además de exigir el uso de un PIN para establecer conexiones entre equipos.
+\item Soportar trafico de voz y datos.
+\item Tener un bajo costo de producción e implementación.
+\end{itemize}
+En la actualidad el estándar Bluetooth se compone de un núcleo o también llamado Bluetooth Core que contiene las directivas de comunicaciones generales e inherentes al estándar y de dos extensiones llamadas Bluetooth BR/EDR (Basic Rate/Enhanced Data Rate) optimizado para hacer uso de intercambio de streams de datos, como audio y el Bluetooth Low Energy diseñado para hacer un uso muy eficiente de la energía utilizada en la comunicación, en casos donde el intercambio de datos es pequeño y que ha sido implementado desde la versión 4.0 del estándar. Los dispositivos tiene la posibilidad de implementar ya sea Bluetooth BR/EDR o Bluetooth Low Energy o ambas de forma mixta.\\
+
+La gran ventaja de este estándar es que gran cantidad de dispositivos cuentan con la capacidad de comunicarse a través de este estándar, ademas de que permite una comunicación con un modelo dispositivo a dispositivo fácil de establecer para el usuario final. Sin embargo estas comunicaciones inalambrica son de corto alcance cosa que puede afectar el desempeño entre dispositivos. El Bluetooth Low Energy abre las puertas a dispositivos que requieren manejar de manera eficiente el consumo energetico de las comunicaciones pero no es aconsejado uso para el intercambio exhaustivo de información. Por otro lado, es recomendable utilizar el Bluetooth BR/EDR cuando la aplicación que se usa requiere enviar una cantidad de información importante o continuamente, pero tiene la desventaja que el consumo energetico es mayor afectando negativamente la duración de los dispositivos si estos operan con una fuente estable de energía.
+
+\subsubsection{Estándar Zigbee}
+Zigbee es otro estándar de comunicación inalambrica que agrupa un conjunto de protocolos de comunicación basado en el estándar IEEE 802.15.4\cite{ieeezigbee} y que esta diseñado par a usar la banda de 2,4GHz en intercambios de paquetes poco frecuentes. Opera en un rango no mayor a 100 metros.\\
+
+Zigbee tiene como características un funcionamiento con operación en bajo consumo energetico, ofreciendo seguridad, robustez y escalabilidad de altas cantidades de nodos y dispositivos conectados y esta  pensado para ser utilizado para el intercambio de paquetes bajo un modelo dispositivo a dispositivo.\cite{iotstandars}\\
+
+Una de las principales ventajas de Zigbee es lo sencillo y el bajo coste que supone para la empresa producir dispositivos con esta tecnología de comunicación ya que es mucho más sencillo que Bluetooth por ejemplo.\cite{androidzigbee} Existen tres distintos roles que puede cumplir un nodo o dispositivo que hace uso del estándar Zigbee:
+\begin{itemize}
+\item El Coordinador Zigbee: es el nodo más completo y se encarga de controlar toda la red y los caminos para su comunicación.\cite{androidzigbee} Es de carácter obligatorio para la comunicación de los los dispositivos.
+\item El Router Zigbee: interconecta los nodos para poder ejecutar código del usuario, es decir, ofrece un nivel de aplicación dentro del stack de protocolos.\cite{androidzigbee} Puede ser el mismo nodo que es Coordinador.
+\item El Dispositivo: Los nodos finales de ZigBee sólo reciben información y se comunican únicamente con el nodo padre (coordinador y/o router).\cite{androidzigbee}
+\end{itemize}
+
+Zigbee es altamente utilizado en entornos industriales, sin embargo no es tan ampliamente utilizado como su rival mas cercano el estándar Bluetooth, que posee mas compañías asociadas brindadole apoyo. 
+
+\subsubsection{Estándar Z-Wave}
+El estándar Z-Wave es una tecnología de comunicación inalambrica de baja potencia diseñada principalmente para la automatización del hogar en productos como lamparas, sensores y muchos otros. Esta optimizado para ser estable, de baja latencia y con velocidad de datos de hasta 100kbps.\cite{iotstandars}\\
+
+A diferencia de otros estándares , Z-Wave no utiliza la banda de los 2.4 GHz, sino que utiliza la banda de los 900MHz, pues con ello proporciona un rendimiento superior por dos motivos: menos interferencias (por funcionar a baja frecuencia) con otros dispositivos y mayor penetración de las ondas en paredes, pisos y muebles (al tener mayor longitud de onda).\cite{pandomzwave}\\
+
+Una característica importante de este estándar es que  implementa redes malladas (Mesh) para la comunicación entre nodos, permitiendo una cantidad alta de dispositivos interatuando en la red y posibilitando un amplio rango en el despliegue de la misma. Los tres principales problemas que posee el estándar son:
+\begin{itemize}
+\item  Al utilizar un red de mallado, la comunicación entre dispositivos se maneja en cada nodo, por lo que este requiere tener un poder de procesamiento acorde para ello, ademas del gasto de energía que pueda suponer el comunicarse con múltiples puntos de la red.
+\item Los chips avalados para trabajar con este estándar son fabricados por una sola compañía (Sigma Designs), lo cual afecta la producción de dispositivos  que manejen el estándar por la distribución de los chips.
+\item Al usar la banda de los 900MHz dependiendo de la región en donde se planee utilizar los dispositivos, hace falta en muchos casos homologarlos pues la banda puede ser utilizada para otros propósitos.
+\end{itemize}
+
+\subsubsection{Estándar 6LowPAN}
+El estándar 6LowPan (IPv6 over Low power Wireless Personal Area Networks) es una tecnología basada en IP (Internet Protocol) versión 6. En lugar de ser un estándar de protocolos de aplicaciones IoT como Bluetooth o ZigBee, 6LowPAN define mecanismos para la mejor utilización disponible de las opciones del protocolo IPv6 para la comunicación entre nodos. El estándar tiene la libertad de banda de frecuencia y capa física y también se puede utilizar a través de múltiples plataformas de comunicaciones, incluyendo Ethernet, Wi-Fi, 802.15.4 y sub-1GHz ISM.\cite{iotstandars}\\
+
+La especificación base para el desarrollo de 6LowPAN es tan enmarcados en los RFC-4944\cite{rfc4944}, RFC-6282\cite{rfc6282} y el RFC-6775\cite{rfc6775}. El principal problema del estándar es que deja  demasiada libertad en cuanto al resto del stack de protocolos y configuraciones en las comunicaciones posible, haciendo que sea mas complicado diseñar alternativas que usen este estándar por sobre otros.
+
+\subsubsection{Estándar WiFI (802.11)}
+WiFi es el estándar de comunicación inalambrico mas utilizado en el mundo después de las redes celulares y ha sido una selección obvia al momento de integrar comunicación dispositivos con una red. El estándar WiFI esta basado en el estadar de la IEEE 802.11\cite{ieee80211} y ha atravesado una serie de versiones que han permitido mejorar su cualidades de despliegue en termino de distancia, velocidad de transmisión, seguridad e interoperatibilidad.\\`  
+
+El estándar 802.11 consta de una serie de técnicas de modulación half duplex inalambrica que utilizan el mismo protocolo básico. Las versiones 802.11b y 802.11g utilizan la banda ISM de 2,4 GHz. La dificultad que representar esta banda es que los dispositivos pueden sufrir interferencias con electrodomésticos tan comunes como el microondas o el horno o con dispositivos Bluetooth. Es por que eso que deben controlar dicha susceptibilidad a las interferencias mediante métodos de señalización de espectro ensanchado por secuencia directa (DSSS) y de multiplexación por división de frecuencia ortogonal (OFDM), respectivamente.\\
+
+Por otro lado la versión 802.11a y la versión 802.11ac utilizan la banda de 5 GHz. También hay versiones que pueden usar ambas bandas, como 802.11n pueden utilizar las bandas de 2,4 GHz o la de 5 GHz. El alcance de este estandar depende de la potencia del dispositivo, de la versión de WiFi y de las bandas utilizadas, al igual que la velocidad de transmisión pudiendo pasar de 54 Mbps a 1 Gbps. \\
+
+A pesar de ser uno de los estándares mas utilizados, WiFI posee como inconvenientes la complejidad del hardware y software requerido así como también la cantidad de energía requerida para  establecer y mantener la comunicación, convirtiéndose en prohibitivo para dispositivos con capacidades limitadas. En las revisiones mas nuevas del estándar se esta buscando  la manera de que se mantengan las ventajas de transmisión y de espectros utilizados, sin que esto signifique un impacto severo en el consumo energetico de los dispositivos. 
+
+\subsubsection{Estándares de red celular 3G y 4G}
+Los estandares celulares son las mas utilizadas en cuanto a redes inalambricas. Extendidas al rededor del mundo proveen a los dispositivos una manera sencilla de poder conectarse a servicios de voz y datos. \\
+
+Las tecnologías de 3G son la respuesta a la especificación IMT-2000 de la Unión Internacional de Telecomunicaciones\cite{itu2000}. En Europa y Japón se seleccionó el estándar UMTS (Universal Mobile Telecommunication System)\cite{umts}, basado en la tecnología W-CDMA\cite{wcdma}. UMTS está gestionado por la organización 3GPP, también responsable de GSM, GPRS y EDGE. Para el continente americano, para África y para el resto del mundo se establecieron los estándares High-Speed Packet Access (HSPA)\cite{hspa} es una fusión de dos protocolos móviles, High Speed Downlink Packet Access (HSDPA)\cite{hspa} y High Speed Uplink Packet Access (HSUPA)\cite{hspa} que extiende y mejora el rendimiento de las redes de telecomunicaciones móviles de tercera generación (3G), como son el 3.5G o HSDPA y 3.5G Plus, 3.75G o HSUPA existentes utilizando los protocolos WCDMA.\\
+
+A finales de 2008 se lanzó un estándar 3GPP aún más mejorado, Evolved High Speed Packet Access (también conocido como HSPA+)\cite{hspa}, posteriormente adoptado a nivel mundial a partir de 2010. Este nuevo estándar permitía llegar a velocidades de datos tan altas como 337 Mbps en el enlace descendente y 34 Mbps en el enlace ascendente.\\
+
+La cuarta generación de tecnología en telecomunicaciones móviles, abreviado comúnmente como 4G, es el estándar aplicado al mercado móvil de la actualidad. Para que una tecnología pueda ser considerada como parte del 4G, esta debe de cumplir con ciertos requisitos para ser considerado dentro del estándar. Entre las tecnologías que se encuentran dentro de dicho estándar están: LTE-Advanced\cite{LTE-advanced}, WiMAX móvil(IEEE 802.16e)\cite{ieee80216} y WiMAX Release 2 (IEEE 802.16m).\cite{ieee80216}\\
+
+Los requerimientos para que una red sea considerada 4G  están expuestos en la IMT-advanced de la ITU y son:
+\begin{itemize}
+\item Alto grado de uniformidad de funciones en todo el mundo, manteniendo al mismo tiempo la flexibilidad de admitir una amplia gama de servicios y aplicaciones rentables.
+\item Compatibilidad de servicios con las IMT y las redes fijas.
+\item Interoperatibilidad con otros sistemas de acceso radioeléctrico.
+\item Servicios móviles con soporte para calidad de servicio.
+\item Capacidad de itinerancia mundial.
+\item velocidades de 100 Mbits para una movilidad alta y de 1 Gbits para una movilidad baja.
+\end{itemize}
+
+Plenamente diseñados para hacer su uso en dispositivos de carácter móvil y aprovechando la infraestructura existente, hacen de los estándares de comunicación celular una de las opciones mas fáciles y convenientes de implementar en soluciones de comunicación inalambrica, sobre todo cuando no se puede implementar una red dedicada para el trafico de los nodos. Hacen un uso eficiente de la energía del dispositivo pues los celulares y teléfonos inteligentes, pues es el recurso critico para las operaciones.
+
+\subsubsection{Estándar NFC}
+La Comunicación de Campo Cercano o NFC  por sus siglas en ingles, es un estándar que permite transferencia bidireccional de datos entre dispositivos. Su rango de transmisión es corto de máximo 10 cm de distancia, con tasas de transferencia máxima de 420kbps. El conjunto de tecnologías que permiten está comunicación están enmarcados en el estándar ISO/IEC 18000-3.\cite{isonfc}\\
+
+NFC puede funcionar en dos modos:
+\begin{itemize}
+\item Activo, en el que ambos equipos con chip NFC generan un campo electromagnético e intercambian datos.
+\item Pasivo, en el que solo hay un dispositivo activo y el otro aprovecha ese campo para intercambiar la información.
+\end{itemize}
+
+En cuanto a la seguridad, NFC utiliza su corta distancia de transmisión como un mecanismo de protección pues cualquier ataque deberá realizarse cerca de los dispositivos que realizan la transmisión. 
+
+\subsubsection{Estándar Mosquitto}
+Mosquito es una implementación estandarizada del protocolo MQTT. Como tal, Mosquitto está destinado para su uso en todas las situaciones donde hay una necesidad de mensajería ligera, en particular en los dispositivos con restricciones con recursos limitados.\cite{ALight2017} El proyecto Mosquitto esta auspiciado por la Fundación Eclipse.
+
+Esta implementación esta divida en tres partes:
+\begin{enumerate}
+\item EL servidor de Mosquitto.
+\item Las utilidades del cliente mosquitto\_pub y mosquitto\_sub que son los métodos de comunicación con un servidor MQTT.
+\item Una librería para clientes MQTT escrita en C, con un contenedor C++.
+\end{enumerate}
+
+Mosquitto se utiliza en otros proyectos de código abierto como el proyecto de automatización de hogares openHAB y OwnTracks, el proyecto de seguimiento de ubicación personal y se ha integrado en otros productos comerciales.
+\subsection{Regulaciones}
+Las regulaciones son la serie de normas y convenios establecidos para evitar sanciones o delitos en un ámbito establecido. Son las autoridades, tanto en entornos nacionales como internacionales los entes gubernamentales establecen estas regulaciones de forma de obtener uniformidad de criterios en cuanto a leyes y la aplicación de las mismas.\\
+
+El área de la tecnología es una de esas áreas donde ha existido la necesidad de establecer regulaciones, debido a que hace uso de muchos aspectos en los cuales, podría afectar enormemente a las personas u organismos que la utilizan. En tal sentido existen regulaciones que velan por el cumplimiento y uso correcto de telecomunicaciones, artefactos, procesos de fabricación y desarrollo, ecológicos, entre otros. Los gobiernos (y en muchos casos, entes internacionales con competencias transversales en la materias) en cualquiera de sus niveles establecen la competencia de uso y aplicación y las limitaciones con las que deben operar estas tecnologías.\\
+
+En el campo de las telecomunicaciones generalmente cada país define la serie de formas de uso de los medios por los cuales se pueden establecer las comunicación, como el uso del espectro radioeléctrico. En Venezuela, el  ente regulador en este aspecto es la Comisión Nacional de Telecomunicaciones (CONATEL)\cite{conatel} quien se encarga de velar por el cumplimiento de la Ley Orgánica de Telecomunicaciones\cite{LOT} y los acuerdos sobre estándares internacionales a los cuales están suscrito el país.\\
+
+En el caso de las soluciones de carácter tecnológico también existe un marco legal, con el cual se busca regular la manera en que se deben promover y llevar a cabo los proyectos de las áreas de la ciencia y la tecnología. La Ley Orgánica de Ciencia, Tecnología e Innovación \cite{LOCTI} a través del Ministerio del Poder Popular para la Educación Universitaria, Ciencia y Tecnología\cite{MPPECT} establece los estatutos con lo que las organizaciones deben regir el desarrollo, uso y promoción de la tecnología en general. La seguridad de la información también es un aspecto clave en la consideración de las tecnologías por el uso que este represente para quienes generen o procesen dichos datos mas allá del espíritu que fundamente su recolección\\
+
+Por ultimo existen también regulaciones en los procesos involucrados por la creación y/o uso de las tecnología. Estos deben cumplir con la normativa regulatoria de fabricación (basado en estándares o en convenios nacionales o internacionales) y el impacto ambiental y social que se generan en el proceso.\\
+
+Todos estos aspectos han de ser tomados en cuenta ante el desarrollo de soluciones de Internet de las Cosas, tanto locales como a posibles mercados. Sin embargo es patente la poca regulación en general que existe en el tema a nivel del desarrollo, fabricación y uso de estas tecnologías, aunado con lo poco maduro de los estándares y protocolos adoptados en la arquitecturas de los dispositivos ya ha traído problemas de seguridad , de desempeño y de utilización. Existe la necesidad de llegar a acuerdos en la implantación de estándares y regulación en miras de proteger a las personas de accidentes, brechas de seguridad y utilización de datos y/o sistemas en general , generando compromiso entre los entes reguladores gubernamentales e internacionales y la calidad de los dispositivos.
+
+\subsection{Seguridad}
+La seguridad de los dispositivos diseñados para formar parte del Internet de las Cosas, deben estar centrados no solamente en la recolección de datos, el despliegue de información o acciones sobre el ambiente sino en todos los eslabones que hagan parte del conjunto de tecnologías utilizadas para tales fines.\\
+
+Los aspectos fundamentales de seguridad deben ser de carácter transversal a toda la infraestructura del Internet de las Cosas. También debe ser abordada durante todo el ciclo de vida de los dispositivos, desde el diseño inicial, pasando por las pruebas requeridas para comprobar su correcto funcionamiento, hasta la implantación en el entorno deseado y que incluye todo lo concerniente a la comunicación, al acceso y administración de los dispositivos, equipos y servicios de la arquitectura utilizada, a los datos que pueden proveer, o todo recurso que los haga un blanco ideal para los piratas informáticos.\\
+
+La seguridad debe ser considerada en todos los elementos de cualquier plataforma o servicio que haga uso de algún aspecto del Internet de las cosas\cite{iotSecConsi}. Así podemos se pueden separar en categorías las diferentes medidas aplicables para establecer la seguridad de la siguiente forma:
+
+\begin{itemize}
+\item Dispositivos o equipos: Para todos los equipos utilizados en los procesos en los que interviene el Internet de las Cosas, es importante que estos tengan durante su ciclo de vida, actualizaciones regulares que corrijan errores y malos funcionamientos, tanto a nivel del sistema operativo, firmware de dispositivos y funcionalidades previstas a nivel de software y hardware. También es importante controlar el acceso a estos dispositivos y equipos por parte de otros equipos o servicios utilizando servicios de listas blancas y listas negras.
+\item Protocolos de seguridad en Internet: La seguridad que se puede brindar los protocolos de red es parte importante de las consideraciones en el diseño y funcionamiento de los dispositivos. Se establece haciendo uso de las características de encriptado, del uso de certificados de confianza y aprovechando las ventajas que pueda proveer cada protocolo en particular.  
+\item Redes y Gateways: Desde el punto de vista de las redes, los dispositivos ruteadores y gateways, la seguridad viene de la mano de asegurar los mecanismos provistos para las comunicaciones, haciendo uso de cortafuegos, logs y previniendo el acceso no autorizado a los equipos de red de manera física o remota y siempre utilizando métodos estrictos de autenticación de usuarios.
+\item Protocolos de comunicación: Los protocolos de comunicación son claves para mantener a salvo la información generada y en transmisión. La clave radica en que ademas de cumplirse con los estándares de calidad y seguridad establecidos por normativas o regulaciones, también se establezcan las políticas de seguridad extras con el fin de mantener a los nodos seguros y evitando las intrusiones de terceros.
+\item Consumidores y aplicaciones: Los dispositivos y equipos deben ser capaces de darle la opción a los usuarios de definir el nivel de seguridad requerido en los niveles de toda la infraestructura tecnológica utilizada, haciendo uso de interfaces de control o monitoreo. La educación de los usuarios, en cuanto a las mejores practicas y el manejo adecuado de los dispositivos, plataformas y la información generada o almacenada, es también parte fundamental para mantener la seguridad en todo momento.
+\item Arquitecturas: Las soluciones tecnológicas deben contemplar las diversas amenazas y vulnerabilidades que puedan presentar el software, el hardware y el middleware en cada elemento de la arquitectura del Internet de las cosas y que deben de ser contemplados desde la etapa de diseño. La evaluación de riesgos debe ser parte fundamental en cada escenario de uso y en cada momento de la puesta a punto de los infraestructura tecnológica,  y validando los resultados a través del uso de pruebas, adquisición de certificados de entes competentes y reguladores y permitiendo auditorías periódicas de los resultados obtenidos.
+\item Identificación y Privacidad: Los diversos usuarios y servicios (incluyendo las terceras partes) que pueden interactuar con el Internet de las Cosas, tanto para el despliegue como para la recolección de datos e información, necesitan regirse según modelos de gestión, administración, identificación y permisología adecuados, de manera que la privacidad, los privilegios, la integración, y de todas las acciones que ocurren en los sistemas, estén siendo manejados de manera responsable, cumpliendo con los estándares se seguridad requeridos según el contexto.  
+\end{itemize}
+
+La acelerada proliferación y adopción de dispositivos conectados ha despertado la preocupación general por las consecuencias que podrían llegar a tener los fallos de seguridad de los mismos. Ya se han dado oportunidades donde brechas de seguridad en acceso a los dispositivos que han terminado siendo parte de botnets que han causado ataques de denegación de servicio (DDoS) a servicios web de grandes compañías y redes sociales mundiales.\cite{ataqueDDoS} Para evitar que estos ataques se produzcan en el futuro hace falta realizar una serie de esfuerzos\cite{dhsiot} que ayuden a mitigar las amenazas posibles. Estos esfuerzos son:
+
+\begin{itemize}
+\item Coordinar a través de los departamentos y agencias gubernamentales para involucrarse con las partes interesadas de IOT y explorar conjuntamente formas de mitigar los riesgos planteados por IoT.
+\item Crear conciencia de los riesgos asociados con el IOT entre los grupos de interés. Es importante que las partes interesadas sean conscientes de los riesgos de IoT para que puedan posicionarse para abordarlos.
+\item Identificar y promover incentivos para incorporar la seguridad en el Internet de  las Cosas. Quienes formulan políticas, los legisladores y las partes interesadas deben considerar formas de incentivar los esfuerzos para mejorar la seguridad de la Internet de las Cosas. En el entorno actual, a menudo no está claro quién tiene la responsabilidad de la seguridad de un producto o sistema dado. Además, los costos de la escasa seguridad a menudo no son soportados por los que están mejor posicionados para aumentar la seguridad.  Los interesados deben considerar cómo la responsabilidad civil, la legislación, la reglamentación, la gestión voluntaria de la certificación, las iniciativas de establecimiento de normas y las iniciativas voluntarias al nivel de la industria y otros mecanismos podrían mejorar la seguridad y al mismo tiempo fomentar la actividad económica y la innovación innovadora.
+\item Contribuir a los procesos de desarrollo de estándares internacionales para el Internet de las Cosas. IoT es parte de un ecosistema global, y los países y organizaciones internacionales están comenzando a evaluar muchas de estas mismas consideraciones de seguridad. Es importante que las actividades relacionadas con el Internet de las Cosas no se dividan en conjuntos inconsistentes de normas o reglas. 
+\end{itemize}
+
+

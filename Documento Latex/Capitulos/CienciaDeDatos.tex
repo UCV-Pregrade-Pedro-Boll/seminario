@@ -1,0 +1,243 @@
+%-----------------------------------------------------------------------------
+% 	Marco Teórico: Ciencia de Datos
+%-----------------------------------------------------------------------------
+
+\lhead[\thepage]{Marco Teórico \thechapter. \rightmark}
+\rhead[Marco Teórico \thechapter. \leftmark]{\thepage}
+
+%	Capitulo uno: Marco Teórico
+\chapter{Marco Teórico}
+\markboth{Marco Teórico}{Marco Teórico}
+
+%	Sección: Ciencia de Datos
+\section{Ciencia de Datos}
+\lhead[\thepage]{\thesection. Ciencia de Datos}
+\subsection{Definición}
+La ciencia de datos, es un área multidisciplinaria que a través del uso de técnicas de  estadísticas, matemáticas y computacionales obtener métodos para recopilar, almacenar, procesar, analizar, visualizar, gestionar datos \cite{tecnicasCienciaDeDatos} Las personas que desarrollan las actividades relacionadas con la generación de conocimiento usando la ciencia de datos son llamados científicos de datos.\\
+\\La ciencia e datos es en la actualidad un área que se encuentra en crecimiento continuo, debido a la necesidad de realizar operaciones sobre datos de manera mas exhaustiva, mas eficiente y eficazmente para obtener resultados acertados rápidamente en innumerable cantidad de  procesos. Sin embargo esta  disciplina no es nueva e involucra el conocimiento de áreas de la ciencias como la matemática, la estadística, la computación para poder llevar a cabo las tareas necesaria en la obtención de nuevos conocimientos. 
+\subsubsection{Dato}
+Según el diccionario de la Real Academia Española\cite{RAEdato}, un dato es lo siguiente:\\
+\textit{\\Dato. (Del latín datum 'lo que se da'). Inform. Información dispuesta de manera adecuada para su tratamiento por una computadora.
+}\\
+\newline 
+Así, para la computación un dato se refiere a uno o mas símbolos que representan un valor, cuantitativo o cualitativo que puede ser recolectado, analizado y visualizado. Por si solo, un dato no necesariamente tiene un significado. Los datos mas básicos que puede procesar un computador son los datos cuyo valor sea binario. 
+\subsubsection{Información}
+Cuando se posee un conjunto de datos organizados y procesados, el resultado obtenido es lo que llamamos información. La información puede ser codificada, interpretada y transmitida. La información posee una serie de características, que nos pueden servir para establecer cual es la calidad de la misma y cuan relevante puede ser para el contexto en donde se esta siendo utilizado. Estas características son las siguientes:
+\begin{itemize}
+\item Significado (semántica): Hace referencia al significado extraído a través de la interpretación de la información.
+\item Disponibilidad: La información debe ser fácil de obtener y acceder.
+\item Precisión: La información debe ser lo suficientemente precisa para el uso al que se va a dar.
+\item Confiabilidad: La fiabilidad se ocupa de la verdad de la información o de la objetividad con la que se presenta. Sólo puede utilizar la información con confianza si está seguro de su fiabilidad y objetividad.
+\item Relevancia: La información debe ser relevante para el propósito para el cual se requiere. Debe ser adecuado. Lo que es relevante para un usuario puede no ser relevante para otro.
+\item Completitud: La información debe contener todos los detalles requeridos por el usuario. De lo contrario, puede no ser útil como base para tomar una decisión. 
+\item Nivel de detalle: La información debe estar en un formato lo suficientemente corto para permitir su examinación y su uso.
+\item Presentación: La presentación de la información es importante para el usuario. La información puede ser más fácilmente asimilada si es estéticamente agradable.
+\item Vigencia: La información debe ser presentada a tiempo para el propósito para el cual se requiere. La información recibida demasiado tarde será irrelevante.
+\item Valor: La importancia relativa de la información para la toma de decisiones puede aumentar o disminuir su valor para una organización.
+\item Costo: La información debe estar disponible dentro de los niveles de costos que pueden variar dependiendo de la situación. Si los costos son demasiado altos para obtener información, una organización puede decidir buscar información ligeramente menos amplia en otra parte.\cite{informacionJHS}
+\end{itemize}
+\subsubsection{Conocimiento}
+De manera formal, el diccionario de la Real Academia Española\cite{RAEconocimiento} lo define de la siguiente forma:
+\textit{
+\begin{enumerate}
+\item m. Acción y efecto de conocer. 
+\item m. Entendimiento, inteligencia, razón natural.
+\item m. Noción, saber o noticia elemental de algo.\\
+\end{enumerate}
+}
+\vspace{6mm}
+El otras palabras, conocimiento es el entendimiento o la consolidación de información o hechos que podemos comprobar a través de la observación, la experiencia o la introspección. 
+
+\subsection{Científico de Datos}
+
+El científico de datos es el perfil dado a quien conoce como extraer conocimiento a partir de los datos para poder responder a las inquietudes formuladas a través de una situación. Un científico de datos posee conocimientos de matemáticas, estadística, computación, entre otras y suele trabajar con profesionales de otras áreas para poder así obtener resultados relevantes.\\
+
+Un científico de datos debe poseer una serie de habilidades para poder desarrollar su labor de manera exitosa que se pueden resumir a través del diagrama de Venn de Drew Conway\cite{DrewConway} mostrado en la figura \ref{fig:Data_Science_VD}, realizado para la conferencia Strata 2011 de O'Reilly\cite{DiagramaDeVennDC} donde trata de simplificar y agrupar estas habilidades para ser considerado un científico de datos. 
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.55\textwidth]{Figuras/Data_Science_VD.png}
+\caption{\label{fig:Data_Science_VD}El diagrama de Venn de la Ciencia de Datos según Drew Conway}
+\end{figure}
+
+Un científico de datos debe aplicar una metodología para poder realizar un buen trabajo, para ello gasta bastante tiempo en el proceso de recolección, limpieza y depuración de los datos. Una vez  los datos obtienen un formato, una parte crucial es el análisis exploratorio de los datos, el cual combina la visualización con el sentido de los datos, buscara los patrones, construirá  modelos y algoritmos. Puede diseñar experimentos y formar parte de la toma de decisiones. Se comunicara con los miembros de su equipo, ingenieros y lideres en un lenguaje claro y con la visualización de los datos así si sus colegas no están inmersos en los mismos, puedan entender sus implicaciones.\cite{doingDataScience}
+
+\subsection{Grandes Volúmenes de Datos}
+\subsubsection{Definición}
+Los grandes volúmenes de datos, o como comúnmente es llamado a través del anglicismo "Big data" es el concepto que engloba la capacidad de realizar el almacenamiento, el tratamiento y análisis de una cantidad enorme de datos. Se refiere a conjuntos de datos cuyo tamaño está más allá de a capacidad de las herramientas típicas de software de base de datos para capturarlas, almacenarlas, administrarlas y analizarlas.\cite{BigDataConcepto}
+
+Los grandes volúmenes de datos es una tendencia en el avance de la tecnología que ha abierto las puertas a un nuevo enfoque de entendimiento y toma de decisiones, la cual es utilizada para describir enormes cantidades de datos. Sin Embargo, Big Data no se refiere a una cantidad en especifico, ya que es usualmente utilizado cuando se habla en términos de petabytes y exabytes de datos.\cite{IBMBigData}
+
+Generalmente tenemos una serie de atributos que se destacan al momento de enfrentar un problema de grandes volúmenes de datos y generalmente se pueden describir haciendo uso del modelo de las V's (generalización del modelo de las 3 V's de Doug Laney, Analista de Gatner\cite{DougLaneyVs} como en la figura  \ref{fig:3V} ). En la actualidad podemos hablar de un modelo de 7 V's\cite{7vs}
+
+\begin{itemize}
+\item Volumen: Se refiere a la vasta cantidad de datos generados cada segundo. Pensando en todos los correos electrónicos, mensajes de Twitter, fotos, vídeos y datos de sensores que se producen cada segundo. No se habla de terabytes, sino de zettabytes o brontobytes de datos.\cite{IBM5v} 
+\item Velocidad: Se refiere a la velocidad con que los nuevos datos son generados y a la velocidad a la que se mueven los datos.\cite{IBM5v} Las tecnologías de Big Data ahora permiten analizar la data mientras es generadas sin siquiera haberla almacenado en bases de datos
+\item Variedad: Se refiere a uno de los retos de los grandes volúmenes de datos. Esta puede ser no estructurada y puede incluir muchos tipos de datos desde XML a vídeo o SMS. Organizar los datos de una manera significativa no es una tarea sencilla, especialmente cuando los datos mismos cambian rápidamente.\cite{7vs}
+\item Variabilidad: No se debe confundir con la variedad. La variabilidad se refiere a los cambios validos de los datos, es decir, Si su significado es constante o si es cambiante, esto puede tener un gran impacto en la homogenización de los datos.
+\item Veracidad: Se trata de estar seguros que los datos son precisos, lo cual requiere procesos para evitar que datos incorrectos se acumulen en el sistema.\cite{7vs}
+\item Visualización: La visualización es algo critico en la actualidad. Usando gráficos para visualizar gran cantidad de datos complejos es mas efectivo en transmitir significados que las hojas de calculo y los reportes llenos de números y formulas.\cite{7vs}
+\item Valor: Se refiere a la habilidad de convertir los datos en algo valioso. Es importante que las organizaciones defiendan cualquier intento de recopilar y aprovechar los grandes volúmenes de datos. Es fácil caer en la trampa de la emoción y embarcarse en grandes iniciativas de Big Data sin tener una clara comprensión del valor que traerá al negocio\cite{IBM5v}, lo cual se debe evitar. 
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.55\textwidth]{Figuras/3V.png}
+\caption{\label{fig:3V}El diagrama de Venn del Modelo de las 3 V's de Doug Laney}
+\end{figure}
+
+\subsubsection{Campos de aplicación y uso}
+
+Con cada vez mas cantidad de datos disponibles en todos los ámbitos, Big Data puede entregar algún valor en casi cualquier área de los negocios o la sociedad.\cite{IBM5v} El análisis de los grandes volúmenes de datos esta en un auge de rápido crecimiento  y adopción. Algunas de las áreas más importantes donde podemos observar este fenómeno son las siguientes:
+
+\begin{itemize}
+\item Educación: Las nuevas tecnologías permiten a las escuelas, instituciones y universidades analizar absolutamente todo lo que sucede. Desde el comportamiento del estudiante, resultados de pruebas, el desarrollo profesional de los estudiantes, así como las necesidades educativas basadas en sociedades cambiantes. El objetivo general de la Big Data dentro del sistema educativo debe ser mejorar los resultados de los estudiantes. Mejores estudiantes es mejoría en la sociedad, organizaciones así como las instituciones académicas.Toda la data almacenada puede ayudar a crear un programa personalizado para cada individuo. Los grandes volúmenes de datos permiten la personalización en instituciones de educación superior, incluso si estos tienen una gran cantidad de estudiantes. Esto creará un aprendizaje mixto, una combinación de enseñanza online y offline. Esto dará a los estudiantes la oportunidad de desarrollar su propio programa personalizado de aprendizaje. También el desarrollo y participación en los MOOCs (Massive Online Open )  dará a las universidades de buscar la participación de un grupo cada vez mayor de estudiantes, con experiencias de enseñanza en tiempo real. Finalmente todos estos análisis mejoraran los resultados de los estudiantes y de esta manera, bajar los indices de abandono escolar en todos los niveles de la enseñanza. Haciendo uso de analítica predictiva con todos los datos recolectados se puede dar a los institutos de educación conocimientos del rendimiento escolar. Estas predicciones pueden ser usados para cambiar un programa si se predicen malos resultados en un programa en particular, antes de que este comience. Universidades y colegios serán mas eficientes en el desarrollo de programas que aumentará el desempeño, minimizando de este modo el ensayo y error.\cite{BigDataEdu}
+\item Banca: Con una gran cantidad de información de diversas fuentes y de diversos flujos, la banca se enfrenta en la búsqueda de nuevas e innovadoras manera de administrar el gran volumen de datos. Mientras es importante entender a los clientes y aumentar su satisfacción es igualmente importante minimizar riesgos y fraudes manteniendo el cumplimento de las normativas. Los grandes volúmenes de datos proveen de grandes ideas, pero también requiere que las instituciones financieras estén un paso adelante en el juego usando análisis avanzados.\cite{sasbigdata}  
+\item Gobierno: Cuando los gubernamentales son capaces de aprovechar y aplicar análisis a sus grandes volúmenes de datos, ellos ganan terreno a la hora de administrar utilidades, mejor funcionamiento de los entes, tratar con la congestión de trafico  la prevención del crimen. Estos son algunos de los ejemplos en que la sociedad se beneficiará en el desarrollo de sistemas automatizados que cuiden y administren los recursos de los ciudadanos.Pero mientras todas estas ventajas vienen con el uso del Big Data, los gobiernos también deberán abordar las cuestiones de transparencia y privacidad.\cite{sasbigdata} 
+\item Cuidado de la Salud: Historias de pacientes, planificación de los tratamientos, información de prescripciones. Cuando se trata el cuidado de la salud, todo necesita hacerse rápida y acertadamente y en algunos casos, con la suficiente transparencia para satisfacer las rigurosas regulaciones de la industria. Cuando los grandes volúmenes de datos son administrados eficientemente, Los proveedores del cuidado de la saludo pueden descubrir formas de mejorar el cuidado de los pacientes. 
+\item Industria: Hay numerosas oportunidades de aplicación del Big Data ahora mismo en contextos de la industria. Especialmente en lo relacionado con la optimización de procesos, análisis predictivo para adelantarse a la necesidad del mantenimiento de equipamientos y máquinas, así como para la detección de nuevas oportunidades de eficiencia (y por lo tanto, nuevas fuentes de negocio para las empresas).\cite{BigDataIndustria} Armados con un conocimiento que los grandes datos pueden proporcionar, los fabricantes pueden mejorar la calidad y la producción, minimizando al mismo tiempo los desechos, procesos que son clave en el mercado altamente competitivo de hoy en día. Cada vez más fabricantes están trabajando en una cultura basada en el análisis, lo que significa que pueden resolver problemas más rápido y tomar decisiones empresariales ágiles.\cite{sasbigdata} 
+\item Logística: Los grandes volúmenes permite recopilar los datos que se generan durante la cadena de suministro. Con esta información se pueden detectar las tendencias, el comportamiento de los clientes o los errores de operaciones, para poder introducir soluciones a los procesos e incluso detectar nuevos negocios de cara al futuro. Mejora en la eficacia de los procesos. Al medir los procesos logísticos, se obtiene un mapa detallado y objetivo de la situación y la calidad de los mismos. Con la introducción del Big data se puede mejorar el control de activos de la empresa: la flota de vehículos, los productos almacenados, las cargas, etc.\cite{BigDataLogistica} Si ademas la empresa integra sus grandes volúmenes de datos con su CRM, se pueden conocer las necesidades e intereses de sus clientes, ademas de optimizar los procesos de distribución y permite realizar un seguimiento exhaustivo del estado y de la situación de todos los productos para, entre otras cosas, poder detectar posibles incidentes, fijar precios ajustados a los costos logísticos. Por ultimo permite la optimización de rutas a través del uso de datos en tiempo real de clima y trafico para entregar los pedidos a los clientes. 
+\item Deportes: Para el especialista en rendimiento deportivo, ha habido una convergencia de tecnología que ha permitido la recolección y análisis de métricas deportivas como nunca antes. La tecnología vestible permite la recolección y transmisión de datos en circunstancias reales. Fuera de la carretera o en el velódromo en una bicicleta y en el taekwondo dojang, gran poder analítico de datos permite que los entrenadores y científicos deportivos realmente entender y mejorar el rendimiento de los atletas.\cite{BigDataDeportes}
+\end{itemize}
+
+\subsection{Tipos de de Datos}
+Los datos grandes pueden venir en múltiples formas, incluyendo datos estructurados y no estructurados como datos financieros, archivos de texto, archivos multimedia y asignaciones genéticas. Contrariamente a gran parte del análisis tradicional de datos realizado por las organizaciones, la mayoría de los grandes datos no está estructurado o semi-estructurado en la naturaleza, lo que requiere diferentes técnicas y herramientas para procesar y analizar. Los entornos de computación distribuida y las arquitecturas de procesamiento masivo paralelo (MPP) que permiten el procesamiento y análisis de datos paralelizados son el enfoque preferido para procesar estos datos complejos.\cite{DSandBDA}
+\subsubsection{Estructurados}
+Los datos estructurados son aquellos que contienen un tipo, un formato y una estructura definidos; estos pueden ser datos transaccionales, cubos de datos de procesamiento analítico en línea, sistemas manejadores de bases de datos tradicionales, archivos CSV e incluso hojas de cálculo. Este tipo de datos representa la minoría de la información generada por sistemas informáticos. 
+\subsubsection{Semi-Estructurados}
+Los datos semi-estructurados son aquellos que datos cuya estructura no encaja en los modelos aceptados por los sistemas de bases de datos relacionales pero que cuentan con un patrón discernible, es decir, que se autodescriben, tales como archivos de datos XML. Otro ejemplo de este tipo de datos son los JavaScript Object Notation o JSON, que se ha vuelto bastante popular y es utilizado en multitud de aplicaciones dada su simplicidad, consistente en tuplas clave-valor. 
+\subsubsection{No Estructurados}
+Los datos no estructurados son aquellos que no tienen una forma inherente, no pueden están organizados y pueden incluir documentos de texto, PDF, imágenes y vídeo. Representan cerca del 90\% de los datos que son generados.
+
+\subsection{Bases de datos}
+Una base de datos es una colección de datos lógicamente organizados y relacionados. En la actualidad son la base primordial de la computación. Estos conjuntos de datos sirven para modelar los aspectos mas relevantes de la realidad. Para poder manipular y acceder a los datos que posee una base de datos, se hace a través del uso de un Sistema Manejador de Base de Datos, es decir un conjunto de programas de propósito general que proporcionan las funcionalidades para facilitar la gestión de la información contenida en una base de datos.\\
+
+La gestión de los datos implica tanto la definición de estructuras para almacenar la información como la provisión de mecanismos para la manipulación de la información. Ademas, los sistemas manejadores de bases de datos deben proporcionar la fiabilidad de la información almacenada, a pesar de las caídas del sistema o los intentos de acceso sin autorización. Si los datos van a ser compartidos entre diversos usuarios, el sistema debe evitar posibles resultados anómalos.\cite{FundamentosBD}
+\subsubsection{Bases de datos Relacionales}
+Una base de datos relacional es una base de datos que se trata como un conjunto de tablas y se manipula de acuerdo con el modelo de datos relacional.\cite{IBMBDRelacional}
+Cada fila de una tabla representa una recopilación de valores relacionados de un objeto o entidad. Las tablas se utilizan para guardar información sobre objetos que se van a representar en la base de datos. Cada columna de una tabla guarda un determinado tipo de datos y un campo almacena el valor real de un atributo. La fila en cada tabla se podría identificar con una clave única identificadora (clave primaria) y la fila entre varias tablas se puede relacionar utilizando claves externas (clave foránea). Se puede obtener acceso a estos datos de muchas formas distintas sin reorganizar las propias tablas de la base de datos.\cite{AWSBDRelacional}
+
+Los aspectos mas importantes de las bases de datos relacionales son los siguientes:
+\begin{itemize}
+\item SQL: el lenguaje de consulta estructurada o SQL por sus siglas en ingles, es la interfaz principal para comunicarse con base de datos relacionales. SQL se convirtió en un estándar del American National Standards Institute (ANSI) en 1986.Todos los motores de base de datos relacionales populares soportan SQL de la ANSI estándar. Algunos de estos motores también tienen extensión al SQL de la ANSI para soportar funcionalidades especificas de este motor. SQL se utiliza para agregar, actualizar o eliminar filas de datos, recuperar subconjuntos de datos para aplicaciones de análisis y procesamiento de transacciones y para administrar todos los aspectos de la base de datos.
+\item Integridad de datos: La integridad de los datos es la totalidad, precisión y coherencia general de los datos. Las bases de datos relacionales utilizan un conjunto de restricciones para aplicar la integridad de los datos en la base de datos. Esto incluye claves principales, claves externas, restricción "Not NULL", restricción "Unique", restricción "Default" y restricción "Check". Estas restricciones de integridad ayudan a aplicar las reglas de negocio en datos de la tablas para garantizar la precisión y fiabilidad de los datos. Ademas de las anteriores, la mayoría de las bases de datos relacionales también permiten la integración de código personalizado en disparadores (Triggers) que se ejecutan en función de una acción en la base de datos.
+\item Transacciones: Una transacción de base de datos es una o más sentencias SQL que se ejecutan como una secuencia lógica de trabajo. Las transacciones proporcionan una proposición "todo o nada". LA transacción completa se debe completar como una sola unidad y se debe escribir en la base de datos;de lo contrario, ninguno de los componentes individuales de la transacción debería pasar. En la terminología de bases de datos relacionales una transacción genera un COMMIT en caso de completarse correctamente o con un ROLLBACK si falla. Cada transacción se trata de forma coherente y fiable independientemente de otras transacciones.
+\item Conformidad con ACID: Todas las transacciones de base de datos deben ser conformes a ACID (atómicas, coherentes, aisladas y duraderas) para garantizar la integridad de los datos. La atomicidad requiere que la transacción se ejecute correctamente; si una parte de la transacción falla, la transacción completa queda invalidada. La coherencia exige que los datos escritos en la base de datos como parte de la transacción debe cumplir con todas las reglas definidas, así como las restricciones, cascadas y disparadores. El aislamiento es crítico para lograr el control de concurrencia y se asegura que cada transacción sea independiente por si misma. La durabilidad requiere que todas los cambios realizados en la base de datos sean permanentes una vez que la transacción se complete correctamente.
+\end{itemize}
+
+En la tabla \ref{tabla:ventajas_desventajas_BDR} podemos ver las principales ventajas y desventajas que representa el uso de las base de datos relacionales
+
+\begin{table}[htbp]
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Ventajas & Desventajas\\
+\hline \hline
+\parbox[p][0.52\textwidth][l]{7cm}{
+	\begin{itemize}
+    	\item Provee herramientas que garantizan evitar la duplicidad de registros.
+        \item Garantiza la integridad referencial, es decir, al eliminar un registro, elimina todos los registros relacionados dependientes. 
+        \item Favorece la normalización por ser comprensible y fácil de aplicar.
+        \item Al tener largo tiempo en el mercado siendo usadas, poseen mayor documentación y soporte que otros tipos de bases de datos.
+    \end{itemize} 
+} &
+\parbox[p][0.52\textwidth][l]{7cm}{
+	\begin{itemize}
+    	\item Presentan deficiencias al tratar con datos gráficos, multimedias, información geográficas, documentos y tipos de datos semi estructurados o  no estructurados en general.
+        \item La escalabilidad es difícil de implementar dado su esquema es rígido
+        \item Al tener que cumplir con los fundamentos de ACID, el rendimiento es impactado de manera negativa. 
+    \end{itemize}
+}
+\\ \hline
+\end{tabular}
+\caption{Ventajas y desventajas de las bases de datos relacionales}
+\label{tabla:ventajas_desventajas_BDR}
+\end{center}
+\vspace*{-30pt}
+\end{table}
+\subsubsection{Bases de datos No Relacionales}
+Las bases de datos no relacionales son todas aquellas cuyo enfoque no se rige por el uso de un modelado relacional. estos no requiere de una estructura rígida para almacenar los datos. En tal sentido estas bases de datos no usan todas las operaciones que tendrían las bases de datos relacionales ni tampoco garantizan el cumplir con los fundamentos de ACID. Estas bases de datos son también llamadas bases de datos NoSQL (Not only SQL) ya que muchas de ellas no usan (o no usan del todo) SQL para poder operar sobre ellas.\\
+
+La ventaja de este tipo de base de datos es que puede adaptarse de mejor manera al las reglas de negocio que se requieren modelar, permitiendo almacenar de una manera mas fácil y eficientemente datos semi-estructurados o no estructurados.
+\newpage
+
+Una característica importante de las bases de datos no relacionales es que su implementación permite en muchos casos que estas puedan escalar horizontalmente de una manera relativamente sencilla, contrariamente a lo que puede suceder en las bases de datos relacionales, por su rigidez. Las bases de datos no relacionales no son homogéneas en su funcionamiento y son clasificadas bajo el paradigma que estos apliquen al almacenamiento de los datos y sus características son definidas a través del Teorema de Brewer, también llamado teorema CAP.\\
+
+El teorema de Brewer establece que bajo un sistema distribuido que busque proveer consistencia (Después de una operación de actualización de algún escritor todos los lectores ven esa actualización de alguna fuente de datos compartida), disponibilidad (Cada petición recibida por un nodo activo debe dar por lugar una respuesta. Aunque se produzcan fallos en la red cada solicitud debe terminar) y tolerancia al particionado (se entiende como la capacidad del sistema para continuar la operación en presencia de particiones de red) solo puede obtener dos de estas garantías durante el mismo estado de operación.\\ 
+
+Como podemos observar en la figura \ref{fig:CAP} en un determinado momento podemos tener los siguientes estados:
+\begin{itemize}
+\item AP: el sistema siempre responderá aunque se pierda entre nodos. Los datos procesados pueden no ser consistentes.
+\item CA: el sistema siempre responderá y los datos procesados serán consistentes. No se considera la perdida de comunicación entre nodos.
+\item CP: el sistema ejecutara las operaciones de forma consistente, aunque se pierda la comunicación entre nodos, pero no se asegura que el sistema responda.\cite{BDnosqlUCV}
+\end{itemize}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.36\textwidth]{Figuras/CAP_theorem.png}
+\caption{\label{fig:CAP}Teorema de Brewer o también llamado Teorema CAP}
+\end{figure}
+\vspace*{-15pt}
+En la tabla \ref{tabla:ventajas_desventajas_BDNR} podemos ver las principales ventajas y desventajas que representa el uso de las base de datos relacionales.\\
+\begin{table}[h]
+\vspace*{-20pt}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Ventajas & Desventajas\\
+\hline \hline
+\parbox[p][0.65\textwidth][l]{7cm}{
+	\begin{itemize}
+    	\item Las bases de datos no relacionales tienen la capacidad de escalar de manera horizontal de una manera sencilla y transparente. 
+        \item El costo de implementar una base de datos no relacional en un conjunto de clusters es menor, debido a que estos no requieren de un poder de computo grande. 
+        \item Su desempeño ante volúmenes de datos enormes es mayor mayor que en las bases de datos relacionales.
+        \item Las bases de datos no relacionales son mas flexibles en cuanto a los tipos de datos que pueden almacenar.
+    \end{itemize} 
+} &
+\parbox[p][0.65\textwidth][l]{7cm}{
+	\begin{itemize}
+    	\item Al ser de adopción relativamente reciente, las tecnologías de bases de datos no relacionales son menos maduras que se contraparte relacionales.
+        \item También este tipo de bases de datos se ven afectadas por la cantidad de personas capacitadas para administrar estos paradigmas.
+        \item Como tecnologías de reciente desarrollo y auge están mucho menos documentadas que las bases de datos relacionales.\\
+  	\end{itemize}
+}
+\\ \hline
+\end{tabular}
+\caption{Ventajas y desventajas de las bases de datos no relacionales}
+\label{tabla:ventajas_desventajas_BDNR}
+\end{center}
+\vspace*{-18pt}
+\end{table}
+
+Existen diversos tipos de bases de datos no relacionales, cada una responde a un tipo de paradigma de almacenamiento distinto. a continuación podemos observar cada una de ellas:
+\begin{itemize}
+\item Bases de datos clave-valor: Son bases de datos NoSQL optimizadas para cargas de trabajo de aplicaciones que realizan muchas tareas de lectura (como redes sociales, juegos, uso compartido de archivos multimedia, entre otras) o para cargas de trabajo intensivo de computo (como motores de recomendación).\newpage
+El almacenamiento en memoria caché mejora el desempeño de las aplicaciones almacenando los datos críticos en memoria para un acceso de baja latencia. A través de la búsqueda por la clave es posible identificar el dato requerido (como en la figura \ref{fig:key-value}), lo que hace que el acceso sea veloz. Ejemplo de este tipo de bases de datos: Redis, Riak.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.3\textwidth]{Figuras/key-value.png}
+\caption{\label{fig:key-value}Ejemplo de almacenamiento de una base de datos clave-valor}
+\vspace*{-12pt}
+\end{figure}
+\item Bases de datos documentales: Están diseñadas para almacenar datos semi-estructurados como documentos (véase figura \ref{fig:documental}), normalmente en formatos XML o JSON. A diferencia de las bases de datos relacionales tradicionales, el esquema de cada documento, puede variar lo que ofrece más flexibilidad al organizar y almacenar datos de aplicaciones y permite reducir el almacenamiento necesario para los valores opcionales. Ejemplo de este tipo de bases de datos: MongoDB, CouchDB.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.38\textwidth]{Figuras/documental.png}
+\caption{\label{fig:documental}Ejemplo de un documento JSON}
+\end{figure}
+\vspace*{-12pt}
+\item Bases de datos orientadas a columnas: Las bases de datos orientadas a columnas están optimizadas para leer y escribir columnas de datos en lugar de filas. El almacenamiento basado en columnas para tablas de bases de datos es un factor importante en el desempeño de las consultas analíticas, ya que reduce notablemente los requisitos globales de entrada/salida del disco, así como la cantidad de datos que hay que cargar desde el mismo. Las bases de datos orientadas a columnas forman estructuras que van agrupando filas que a su vez forman familias de columnas. Ejemplo de este tipo de bases de datos: Cassandra, HBase.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{Figuras/columnar.png}
+\caption{\label{fig:columnar}Organizacion del almacenamiento de las bases de datos orientadas a columnas}
+\vspace*{-15pt}
+\end{figure}
+\item Bases de datos orientadas a grafos: Las bases de datos orientadas a grafos almacenan vértices y enlaces dirigidos llamados aristas. Los grados pueden basarse en base de datos relacionales y no relacionales. Los vértices y aristas pueden tener propiedades asociadas como podemos ver en la figura \ref{fig:basado_en_grafos}. Ejemplo de este tipo de bases de datos: Neo4j, HyperGraphDB.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{Figuras/basado_en_grafos.png}
+\caption{\label{fig:basado_en_grafos}Ejemplo de base de datos orientada a grafos}
+\vspace*{-15pt}
+\end{figure}
+\item Bases de datos multi-modelos: Son bases de datos que pueden dar soporte a múltiples maneras de almacenar los datos, sea como grafos, como documentos, clave-valor y como objetos. Ejemplo de este tipo de bases de datos: OrientDB, ArangoDB.
+\end{itemize}
